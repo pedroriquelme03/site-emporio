@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Friday 2026 · Empório das Cortinas</title>
+<meta name="description" content="Black Friday 2026 da Empório das Cortinas e Móveis: até 70% de desconto em sofás, poltronas, mesas, espelhos e decoração. Monte seu carrinho e finalize pelo WhatsApp.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Black Friday 2026 · Empório das Cortinas">
+<meta property="og:description" content="Até 70% de desconto em móveis e decoração. Monte seu carrinho e finalize pelo WhatsApp.">
+<meta property="og:image" content="/black-friday-2026/img/001.jpg">
+<link rel="icon" href="/black-friday-2026/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
+<style>
+  :root {
+    --bg: #000000;
+    --card: #111111;
+    --card-hi: #171717;
+    --line: rgba(197,160,89,0.16);
+    --line-hi: rgba(197,160,89,0.45);
+    --text: #F5F2ED;
+    --muted: #9A958E;
+    --gold: #C5A059;
+    --gold-deep: #8A6A32;
+    --grad: linear-gradient(118deg, #E2C88F 15%, #B38A43 88%);
+    --wa: #25D366;
+    --red: #E5484D;
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #000; }
+  body {
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body.lock { overflow: hidden; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- topo ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 14px; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; }
+  .brand img { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--gold); object-fit: cover; flex: none; }
+  .brand span { font-family: var(--font-display); font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart-btn {
+    margin-left: auto; position: relative; flex: none;
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--grad); color: #1A1408; border: none; font-weight: 600; font-size: 14px;
+    box-shadow: 0 10px 30px -14px rgba(197,160,89,0.6);
+  }
+  .cart-btn svg { width: 19px; height: 19px; }
+  .cart-btn .count {
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+    background: #000; color: var(--gold); font-size: 12px; font-weight: 700;
+    display: inline-grid; place-items: center;
+  }
+  .cart-btn.bump { animation: bump .45s ease; }
+  @keyframes bump { 30% { transform: scale(1.12); } }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; text-align: center; padding: 64px 0 44px; }
+  .hero::before {
+    content: ""; position: absolute; left: 50%; top: -260px; width: 760px; height: 520px; transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(197,160,89,0.28), transparent 72%);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line-hi);
+    color: var(--gold); font-size: 11.5px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(229,72,77,0.2); }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(40px, 8vw, 84px); line-height: 1; letter-spacing: -0.5px;
+    margin: 20px 0 14px;
+  }
+  .hero h1 em { font-style: italic; font-weight: 500; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); font-size: 16.5px; line-height: 1.55; max-width: 560px; margin: 0 auto; text-wrap: balance; }
+  .hero p b { color: var(--text); font-weight: 600; }
+  .steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px; color: var(--muted); font-size: 13.5px; }
+  .steps span { display: inline-flex; align-items: center; gap: 8px; }
+  .steps i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-hi); color: var(--gold); display: grid; place-items: center; font-size: 11.5px; font-weight: 700; }
+
+  /* ---------- filtros ---------- */
+  .bar {
+    position: sticky; top: 66px; z-index: 20; background: #000;
+    border-bottom: 1px solid var(--line); padding: 14px 0 12px;
+  }
+  .bar-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .search { flex: 1 1 240px; position: relative; }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--muted); pointer-events: none; }
+  .search input {
+    width: 100%; height: 44px; padding: 0 14px 0 40px; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--line); outline: none; font-size: 15px;
+  }
+  .search input:focus { border-color: var(--line-hi); }
+  .select {
+    height: 44px; padding: 0 36px 0 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line);
+    appearance: none; -webkit-appearance: none; font-size: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C5A059' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 13px center;
+  }
+  .select option { background: #111; }
+  .views { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); height: 44px; }
+  .views button { width: 40px; border: none; background: none; border-radius: 9px; color: var(--muted); display: grid; place-items: center; }
+  .views button svg { width: 18px; height: 18px; }
+  .views button[aria-pressed="true"] { background: var(--gold); color: #1A1408; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 500; white-space: nowrap;
+  }
+  .chip small { opacity: .65; margin-left: 4px; }
+  .chip:hover { border-color: var(--line-hi); color: var(--text); }
+  .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #000; }
+  .result { color: var(--muted); font-size: 13px; margin: 18px 0 14px; }
+
+  /* ---------- produtos ---------- */
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); padding-bottom: 120px; }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover { border-color: var(--line-hi); transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(197,160,89,0.45); }
+  .media { position: relative; aspect-ratio: 3 / 4; background: #1a1a1a; overflow: hidden; }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .card:hover .media img { transform: scale(1.03); }
+  .off {
+    position: absolute; top: 12px; left: 12px; padding: 5px 9px; border-radius: 8px;
+    background: var(--red); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .3px;
+  }
+  .info { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px 15px; flex: 1; }
+  .cat { color: var(--gold); font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
+  .name { font-family: var(--font-display); font-size: 20px; font-weight: 500; line-height: 1.2; margin: 0; }
+  .desc { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 0; }
+  .prices { margin-top: auto; padding-top: 8px; }
+  .from { color: var(--muted); font-size: 13px; text-decoration: line-through; text-decoration-color: var(--red); }
+  .price { font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
+  .price small { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .save { color: var(--wa); font-size: 12px; font-weight: 600; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .btn {
+    flex: 1; height: 42px; border-radius: 11px; border: 1px solid var(--line-hi); background: transparent;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 600;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .btn.add { background: var(--grad); border: none; color: #1A1408; }
+  .btn.add:hover { filter: brightness(1.06); }
+  .btn.add.in { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .btn.buy svg { color: var(--wa); }
+  .btn.buy:hover { border-color: var(--wa); color: var(--wa); }
+
+  /* visualização: lista */
+  .grid.list { grid-template-columns: 1fr; gap: 12px; }
+  .grid.list .card { flex-direction: row; }
+  .grid.list .media { width: 150px; flex: none; aspect-ratio: auto; min-height: 190px; }
+  .grid.list .info { padding: 14px 16px; }
+  .grid.list .actions { max-width: 380px; }
+  @media (min-width: 720px) {
+    .grid.list .media { width: 220px; min-height: 240px; }
+    .grid.list .info { padding: 20px 24px; }
+    .grid.list .name { font-size: 24px; }
+  }
+  /* visualização: ampliado */
+  .grid.big { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; gap: 22px; }
+  .grid.big .media { aspect-ratio: 4 / 5; }
+  .grid.big .info { padding: 20px 22px 22px; }
+  .grid.big .name { font-size: 28px; }
+  .grid.big .price { font-size: 30px; }
+  .grid.big .btn { height: 48px; font-size: 15px; }
+
+  .empty { text-align: center; color: var(--muted); padding: 60px 0 140px; }
+  .empty button { margin-top: 14px; }
+
+  /* ---------- carrinho ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .overlay.show { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(440px, 100%);
+    background: #0B0B0B; border-left: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform .28s cubic-bezier(.2,.7,.3,1);
+  }
+  .drawer.show { transform: none; }
+  .drawer header { display: flex; align-items: center; padding: 20px 20px 16px; border-bottom: 1px solid var(--line); }
+  .drawer h2 { font-family: var(--font-display); font-weight: 500; font-size: 24px; margin: 0; }
+  .x { margin-left: auto; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: none; display: grid; place-items: center; }
+  .x svg { width: 18px; height: 18px; }
+  .items { flex: 1; overflow-y: auto; padding: 8px 20px; }
+  .item { display: flex; gap: 13px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .item img { width: 70px; height: 88px; border-radius: 10px; object-fit: cover; flex: none; background: #1a1a1a; }
+  .item .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .item .t b { font-weight: 600; font-size: 14.5px; }
+  .item .t span { color: var(--muted); font-size: 12px; }
+  .item .t strong { font-size: 15px; margin-top: auto; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 9px; height: 32px; align-self: flex-start; margin-top: 6px; }
+  .qty button { width: 30px; height: 30px; border: none; background: none; color: var(--gold); font-size: 17px; }
+  .qty output { min-width: 22px; text-align: center; font-size: 13.5px; font-weight: 600; }
+  .rm { border: none; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; align-self: flex-start; padding: 4px 0; }
+  .rm:hover { color: var(--red); }
+  .drawer footer { padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #0B0B0B; }
+  .sum { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .sum span { color: var(--muted); font-size: 14px; }
+  .sum strong { font-size: 24px; }
+  .sum.saved { margin-bottom: 14px; }
+  .sum.saved strong { font-size: 14px; color: var(--wa); }
+  .note { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 10px 0 0; text-align: center; }
+  .wa-btn {
+    width: 100%; height: 54px; border-radius: 14px; border: none; background: var(--wa); color: #06210F;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 700;
+  }
+  .wa-btn:hover { filter: brightness(1.05); }
+  .wa-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .wa-btn svg { width: 22px; height: 22px; }
+  .cart-empty { text-align: center; color: var(--muted); padding: 60px 10px; font-size: 14.5px; }
+
+  /* ---------- modal de contato ---------- */
+  .modal {
+    position: fixed; z-index: 60; left: 50%; top: 50%; width: min(420px, calc(100% - 32px));
+    transform: translate(-50%, -46%); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+    background: #0F0F0F; border: 1px solid var(--line-hi); border-radius: 20px; padding: 26px 22px 22px;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.9);
+  }
+  .modal.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+  .modal h3 { font-family: var(--font-display); font-weight: 500; font-size: 25px; margin: 0 0 6px; }
+  .modal > p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 18px; }
+  .field { display: block; margin-bottom: 13px; }
+  .field span { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; letter-spacing: .3px; }
+  .field input {
+    width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; background: #000; border: 1px solid var(--line); outline: none; font-size: 16px;
+  }
+  .field input:focus { border-color: var(--gold); }
+  .field input[aria-invalid="true"] { border-color: var(--red); }
+  .err { color: var(--red); font-size: 12px; margin-top: 5px; display: none; }
+  .field input[aria-invalid="true"] + .err { display: block; }
+  .modal .x { position: absolute; top: 14px; right: 14px; }
+  .privacy { color: var(--muted); font-size: 11.5px; line-height: 1.45; margin: 12px 0 0; text-align: center; }
+
+  /* ---------- toast + flutuante ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 96px; z-index: 70; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    background: var(--text); color: #000; padding: 11px 16px; border-radius: 12px; font-size: 14px; font-weight: 600;
+    transition: opacity .2s ease, transform .2s ease; white-space: nowrap; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .float {
+    position: fixed; z-index: 25; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+    max-width: 520px; margin: 0 auto;
+    display: none; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; border-radius: 16px;
+    background: rgba(17,17,17,0.94); border: 1px solid var(--line-hi);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,1);
+  }
+  .float.show { display: flex; }
+  .float .t { display: flex; flex-direction: column; min-width: 0; }
+  .float .t span { color: var(--muted); font-size: 12px; }
+  .float .t strong { font-size: 17px; }
+  .float button { margin-left: auto; height: 46px; padding: 0 18px; border-radius: 12px; border: none; background: var(--wa); color: #06210F; font-weight: 700; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; flex: none; }
+  .float button svg { width: 19px; height: 19px; }
+
+  .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; text-align: center; padding: 28px 20px 110px; line-height: 1.7; }
+  .foot a { color: var(--gold); text-decoration: none; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .brand span { font-size: 16px; }
+    .cart-btn .lbl { display: none; }
+    .hero { padding: 44px 0 32px; }
+    /* grade 2 colunas: foto quadrada, botões empilhados com altura confortável */
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid .media { aspect-ratio: 1 / 1; }
+    .grid .info { padding: 11px 11px 12px; gap: 5px; }
+    .grid .name { font-size: 16.5px; }
+    .grid .desc { font-size: 12px; }
+    .grid .price { font-size: 18px; }
+    .grid .actions { flex-direction: column; gap: 7px; }
+    .grid .btn { flex: none; height: 42px; font-size: 13px; }
+    /* lista: foto mais larga, botões um embaixo do outro */
+    .grid.list .media { width: 44%; min-height: 0; aspect-ratio: auto; }
+    .grid.list .info { padding: 12px 12px 13px; }
+    .grid.list .actions { flex-direction: column; max-width: none; }
+    /* ampliado: foto menos alta */
+    .grid.big .media { aspect-ratio: 1 / 1; }
+    .grid.big .info { padding: 16px 16px 18px; }
+    .grid.big .name { font-size: 24px; }
+    .grid.big .price { font-size: 26px; }
+    .grid.big .actions { flex-direction: row; }
+    .grid.big .btn { flex: 1; height: 48px; font-size: 14.5px; }
+    .grid .off { top: 8px; left: 8px; font-size: 11.5px; padding: 4px 7px; }
+    .bar { position: static; }
+    .search { flex-basis: 100%; }
+    .sort-wrap { flex: 1; }
+    .sort-wrap .select { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/black-friday-2026/img/logo.jpg" alt="">
+      <span>Empório das Cortinas</span>
+    </a>
+    <button class="cart-btn" id="openCart" type="button" aria-label="Abrir carrinho">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="lbl">Carrinho</span>
+      <span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Black Friday 2026</span>
+    <h1>Até <em id="maxOff">70%</em> off</h1>
+    <p><b>Móveis, poltronas, espelhos e decoração</b> da Empório com descontos de Black Friday. Peças limitadas — monte seu carrinho e finalize com a gente pelo WhatsApp.</p>
+    <div class="steps">
+      <span><i>1</i>Escolha as peças</span>
+      <span><i>2</i>Adicione ao carrinho</span>
+      <span><i>3</i>Finalize no WhatsApp</span>
+    </div>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="bar-row">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar: poltrona, espelho, vaso…" aria-label="Buscar produto" autocomplete="off">
+      </label>
+      <span class="sort-wrap">
+        <select class="select" id="sort" aria-label="Ordenar">
+          <option value="dest">Destaques</option>
+          <option value="asc">Menor preço</option>
+          <option value="desc">Maior preço</option>
+          <option value="off">Maior desconto</option>
+          <option value="az">Nome (A–Z)</option>
+        </select>
+      </span>
+      <div class="views" role="group" aria-label="Modo de visualização">
+        <button type="button" data-view="grid" aria-pressed="true" title="Grade" aria-label="Ver em grade">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+        </button>
+        <button type="button" data-view="list" aria-pressed="false" title="Lista" aria-label="Ver em lista">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4.5" width="5" height="5" rx="1.2"/><rect x="4" y="14.5" width="5" height="5" rx="1.2"/><path d="M12.5 6h8M12.5 9h5M12.5 16h8M12.5 19h5"/></svg>
+        </button>
+        <button type="button" data-view="big" aria-pressed="false" title="Ampliado" aria-label="Ver ampliado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="12" rx="2"/><path d="M4 19h16M4 21.5h10"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="result" id="result" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="foot">
+  Preços válidos para a Black Friday 2026 ou enquanto durarem os estoques. Peças sujeitas à disponibilidade — confirme com nossa equipe no WhatsApp.<br>
+  Empório das Cortinas e Móveis · Av. José Maria de Brito, 2094 · Foz do Iguaçu · <a href="/bio">Todos os links</a><br>
+  Feito por <a href="https://qeel.com.br" target="_blank" rel="noopener">QeelTech</a>
+</footer>
+
+<!-- barra flutuante do carrinho -->
+<div class="float" id="float">
+  <div class="t"><span id="floatInfo">0 itens</span><strong id="floatTotal">R$ 0,00</strong></div>
+  <button type="button" id="floatOpen">Ver carrinho</button>
+</div>
+
+<!-- carrinho -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho" aria-hidden="true">
+  <header>
+    <h2>Seu carrinho</h2>
+    <button class="x" type="button" data-close aria-label="Fechar carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="items" id="items"></div>
+  <footer>
+    <div class="sum"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+    <div class="sum saved"><span>Você economiza</span><strong id="saved">R$ 0,00</strong></div>
+    <button class="wa-btn" type="button" id="checkout">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Finalizar pelo WhatsApp
+    </button>
+    <p class="note">Você será direcionado ao WhatsApp da Empório com a lista pronta. Nossa equipe confirma disponibilidade, frete e pagamento.</p>
+  </footer>
+</aside>
+
+<!-- modal de contato -->
+<form class="modal" id="lead" aria-hidden="true" novalidate>
+  <button class="x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h3>Quase lá!</h3>
+  <p>Informe seu nome e WhatsApp para nossa equipe te atender e reservar as peças.</p>
+  <label class="field">
+    <span>Seu nome</span>
+    <input id="leadName" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required>
+    <div class="err">Digite seu nome.</div>
+  </label>
+  <label class="field">
+    <span>Seu WhatsApp</span>
+    <input id="leadPhone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(45) 99999-9999" required>
+    <div class="err">Digite um WhatsApp válido com DDD.</div>
+  </label>
+  <button class="wa-btn" type="submit" id="leadSubmit">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    Enviar no WhatsApp
+  </button>
+  <p class="privacy">Usamos seus dados só para atender este pedido.</p>
+</form>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/black-friday-2026/produtos.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ===== CONFIGURAÇÃO ===== */
+  var WHATSAPP = "554535264647"; // +55 45 3526-4647
+  // URL do Web App do Google Apps Script (planilha de leads). Veja docs/black-friday-2026/LEIA-ME.md no repositório.
+  var SHEETS_URL = "";
+  var BASE = "/black-friday-2026/";
+
+  var PRODUTOS = (window.PRODUTOS || []).slice();
+  var byId = {};
+  PRODUTOS.forEach(function (p, i) { p._ord = i; byId[p.id] = p; });
+
+  /* ===== util ===== */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var brl = function (v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+  var norm = function (s) { return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var desc = function (p) {
+    if (!p.qtd) return "Cód. " + p.cod;
+    return (/^peça única$/i.test(p.qtd) ? "Peça única" : "Conjunto com " + p.qtd) + " · Cód. " + p.cod;
+  };
+  var label = function (p) { return p.nome + (p.qtd ? " (" + p.qtd + ")" : ""); };
+
+  var ICON_BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>';
+
+  /* ===== estado ===== */
+  var state = {
+    q: "",
+    cat: "Todas",
+    sort: "dest",
+    view: store.get("bf26_view", "grid"),
+    cart: store.get("bf26_cart", {}) // { id: qtd }
+  };
+  Object.keys(state.cart).forEach(function (id) { if (!byId[id]) delete state.cart[id]; });
+
+  /* ===== categorias ===== */
+  var cats = {};
+  PRODUTOS.forEach(function (p) { cats[p.cat] = (cats[p.cat] || 0) + 1; });
+  var catList = ["Todas"].concat(Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; }));
+  $("#chips").innerHTML = catList.map(function (c) {
+    var n = c === "Todas" ? PRODUTOS.length : cats[c];
+    return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === state.cat) + '">' + esc(c) + "<small>" + n + "</small></button>";
+  }).join("");
+  $("#maxOff").textContent = Math.max.apply(null, PRODUTOS.map(function (p) { return p.off; })) + "%";
+
+  /* ===== render produtos ===== */
+  function filtered() {
+    var q = norm(state.q).trim();
+    var list = PRODUTOS.filter(function (p) {
+      if (state.cat !== "Todas" && p.cat !== state.cat) return false;
+      if (!q) return true;
+      return norm(p.nome + " " + p.cat + " " + p.cod + " " + p.qtd).indexOf(q) > -1;
+    });
+    var s = state.sort;
+    list.sort(function (a, b) {
+      if (s === "asc") return a.por - b.por;
+      if (s === "desc") return b.por - a.por;
+      if (s === "off") return b.off - a.off || b.de - b.por - (a.de - a.por);
+      if (s === "az") return a.nome.localeCompare(b.nome, "pt-BR") || a.por - b.por;
+      return a._ord - b._ord;
+    });
+    return list;
+  }
+
+  function cardHTML(p) {
+    var inCart = !!state.cart[p.id];
+    return '<article class="card" data-id="' + p.id + '">' +
+      '<div class="media"><img loading="lazy" decoding="async" src="' + BASE + p.img + '" alt="' + esc(label(p)) + '"><span class="off">-' + p.off + "%</span></div>" +
+      '<div class="info">' +
+        '<span class="cat">' + esc(p.cat) + "</span>" +
+        '<h2 class="name">' + esc(p.nome) + "</h2>" +
+        '<p class="desc">' + esc(desc(p)) + "</p>" +
+        '<div class="prices">' +
+          '<div class="from">De ' + brl(p.de) + "</div>" +
+          '<div class="price">' + brl(p.por) + "</div>" +
+          '<div class="save">Economize ' + brl(p.de - p.por) + "</div>" +
+        "</div>" +
+        '<div class="actions">' +
+          '<button type="button" class="btn add' + (inCart ? " in" : "") + '" data-act="add">' + (inCart ? ICON_CHECK + "No carrinho" : ICON_BAG + "Adicionar") + "</button>" +
+          '<button type="button" class="btn buy" data-act="buy">' + ICON_WA + "Comprar</button>" +
+        "</div>" +
+      "</div></article>";
+  }
+
+  function render() {
+    var list = filtered();
+    var grid = $("#grid");
+    grid.className = "grid" + (state.view === "grid" ? "" : " " + state.view);
+    $("#result").textContent = list.length + (list.length === 1 ? " produto" : " produtos") + (state.cat !== "Todas" ? " em " + state.cat : "");
+    grid.innerHTML = list.length ? list.map(cardHTML).join("") :
+      '<div class="empty">Nenhum produto encontrado.<br><button class="chip" type="button" id="clear">Limpar filtros</button></div>';
+    document.querySelectorAll(".views button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === state.view)); });
+    document.querySelectorAll(".chip[data-cat]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)); });
+  }
+
+  function refreshCardButtons() {
+    document.querySelectorAll(".card").forEach(function (c) {
+      var inCart = !!state.cart[c.dataset.id];
+      var b = c.querySelector('[data-act="add"]');
+      b.classList.toggle("in", inCart);
+      b.innerHTML = inCart ? ICON_CHECK + "No carrinho" : ICON_BAG + "Adicionar";
+    });
+  }
+
+  /* ===== carrinho ===== */
+  function cartLines() {
+    return Object.keys(state.cart).map(function (id) { return { p: byId[id], n: state.cart[id] }; }).filter(function (l) { return l.p; });
+  }
+  function totals(lines) {
+    return lines.reduce(function (t, l) { t.qty += l.n; t.total += l.p.por * l.n; t.saved += (l.p.de - l.p.por) * l.n; return t; }, { qty: 0, total: 0, saved: 0 });
+  }
+  function saveCart() { store.set("bf26_cart", state.cart); renderCart(); refreshCardButtons(); }
+
+  function renderCart() {
+    var lines = cartLines(), t = totals(lines);
+    $("#cartCount").textContent = t.qty;
+    $("#total").textContent = brl(t.total);
+    $("#saved").textContent = brl(t.saved);
+    $("#checkout").disabled = !lines.length;
+    $("#floatInfo").textContent = t.qty + (t.qty === 1 ? " item no carrinho" : " itens no carrinho");
+    $("#floatTotal").textContent = brl(t.total);
+    $("#float").classList.toggle("show", t.qty > 0 && !$("#drawer").classList.contains("show"));
+    $("#items").innerHTML = lines.length ? lines.map(function (l) {
+      var p = l.p;
+      return '<div class="item" data-id="' + p.id + '">' +
+        '<img src="' + BASE + p.img + '" alt="">' +
+        '<div class="t"><b>' + esc(p.nome) + "</b><span>" + esc(desc(p)) + "</span>" +
+          '<div class="qty"><button type="button" data-q="-1" aria-label="Diminuir">−</button><output>' + l.n + '</output><button type="button" data-q="1" aria-label="Aumentar">+</button></div>' +
+          "<strong>" + brl(p.por * l.n) + "</strong>" +
+          '<button type="button" class="rm" data-rm>Remover</button>' +
+        "</div></div>";
+    }).join("") : '<div class="cart-empty">Seu carrinho está vazio.<br>Adicione as peças que você gostou.</div>';
+  }
+
+  function add(id) {
+    var p = byId[id];
+    if (state.cart[id]) { openCart(); return; }
+    state.cart[id] = 1;
+    saveCart();
+    toast("✓ " + p.nome + " adicionado ao carrinho");
+    var cb = $("#openCart"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
+  }
+
+  /* ===== painéis ===== */
+  var lastFocus = null;
+  function showOverlay(on) { $("#overlay").classList.toggle("show", on); document.body.classList.toggle("lock", on); }
+  function openCart() {
+    lastFocus = document.activeElement;
+    $("#drawer").classList.add("show"); $("#drawer").setAttribute("aria-hidden", "false");
+    showOverlay(true); renderCart(); $("#drawer .x").focus();
+  }
+  function closeAll() {
+    $("#drawer").classList.remove("show"); $("#drawer").setAttribute("aria-hidden", "true");
+    $("#lead").classList.remove("show"); $("#lead").setAttribute("aria-hidden", "true");
+    showOverlay(false); renderCart();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  /* ===== lead + WhatsApp ===== */
+  var pending = null; // linhas que vão para o WhatsApp
+  var lead = store.get("bf26_lead", { nome: "", telefone: "" });
+
+  function maskPhone(v) {
+    var d = v.replace(/\D/g, "");
+    if (d.indexOf("55") === 0 && d.length > 11) d = d.slice(2);
+    d = d.slice(0, 11);
+    if (d.length <= 2) return d.length ? "(" + d : "";
+    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+  }
+
+  function askLead(lines) {
+    pending = lines;
+    lastFocus = document.activeElement;
+    $("#drawer").classList.remove("show");
+    $("#leadName").value = lead.nome || "";
+    $("#leadPhone").value = lead.telefone || "";
+    $("#leadName").removeAttribute("aria-invalid"); $("#leadPhone").removeAttribute("aria-invalid");
+    $("#lead").classList.add("show"); $("#lead").setAttribute("aria-hidden", "false");
+    showOverlay(true);
+    $(lead.nome ? "#leadSubmit" : "#leadName").focus();
+  }
+
+  function firstName(n) { return n.trim().split(/\s+/)[0]; }
+
+  function buildMessage(nome, tel, lines) {
+    var t = totals(lines);
+    var m = "Olá, Empório! Aqui é " + firstName(nome) + " 👋\n";
+    m += lines.length === 1 && lines[0].n === 1
+      ? "Vi a *Black Friday 2026* no site e quero comprar este item:\n\n"
+      : "Vi a *Black Friday 2026* no site e montei meu carrinho:\n\n";
+    lines.forEach(function (l, i) {
+      var p = l.p;
+      m += (i + 1) + ". *" + label(p) + "*" + (l.n > 1 ? " — " + l.n + "x" : "") + "\n";
+      m += "   Cód. " + p.cod + " · De " + brl(p.de) + " por *" + brl(p.por * l.n) + "* (-" + p.off + "%)\n";
+    });
+    m += "\n*Total: " + brl(t.total) + "*";
+    if (t.saved > 0) m += " (economia de " + brl(t.saved) + ")";
+    m += "\n\nPodem confirmar a disponibilidade, o frete e as formas de pagamento?\n\n";
+    m += "Nome: " + nome.trim() + "\nWhatsApp: " + tel;
+    return m;
+  }
+
+  function sendLead(nome, tel, lines, origem) {
+    if (!SHEETS_URL) return;
+    var t = totals(lines);
+    var payload = JSON.stringify({
+      nome: nome.trim(),
+      telefone: tel,
+      origem: origem,
+      itens: lines.map(function (l) { return l.p.cod + " " + label(l.p) + (l.n > 1 ? " x" + l.n : "") + " = " + brl(l.p.por * l.n); }).join(" | "),
+      qtdItens: t.qty,
+      total: Math.round(t.total * 100) / 100,
+      pagina: location.href,
+      userAgent: navigator.userAgent
+    });
+    try {
+      var ok = navigator.sendBeacon && navigator.sendBeacon(SHEETS_URL, new Blob([payload], { type: "text/plain;charset=utf-8" }));
+      if (!ok) fetch(SHEETS_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload });
+    } catch (e) {}
+  }
+
+  $("#leadPhone").addEventListener("input", function (e) { e.target.value = maskPhone(e.target.value); });
+
+  $("#lead").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nomeEl = $("#leadName"), telEl = $("#leadPhone");
+    telEl.value = maskPhone(telEl.value);
+    var nome = nomeEl.value.trim(), tel = telEl.value.trim(), digits = tel.replace(/\D/g, "");
+    var okNome = nome.length >= 2, okTel = digits.length >= 10 && digits.length <= 11;
+    nomeEl.setAttribute("aria-invalid", String(!okNome));
+    telEl.setAttribute("aria-invalid", String(!okTel));
+    if (!okNome) { nomeEl.focus(); return; }
+    if (!okTel) { telEl.focus(); return; }
+    if (!okNome || !okTel || !pending || !pending.length) return;
+
+    lead = { nome: nome, telefone: tel };
+    store.set("bf26_lead", lead);
+    var origem = pending.isCart ? "carrinho" : "comprar-item";
+    sendLead(nome, tel, pending, origem);
+
+    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(buildMessage(nome, tel, pending));
+    var w = window.open(url, "_blank");
+    if (!w) location.href = url;
+    closeAll();
+    toast("Abrindo o WhatsApp…");
+  });
+
+  /* ===== eventos ===== */
+  $("#grid").addEventListener("click", function (e) {
+    if (e.target.closest("#clear")) { state.q = ""; state.cat = "Todas"; $("#q").value = ""; render(); return; }
+    var btn = e.target.closest("[data-act]"); if (!btn) return;
+    var id = btn.closest(".card").dataset.id;
+    if (btn.dataset.act === "add") add(id);
+    else askLead([{ p: byId[id], n: 1 }]);
+  });
+
+  $("#chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    state.cat = b.dataset.cat; render();
+  });
+  var qTimer;
+  $("#q").addEventListener("input", function (e) { clearTimeout(qTimer); qTimer = setTimeout(function () { state.q = e.target.value; render(); }, 120); });
+  $("#sort").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
+  document.querySelector(".views").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    state.view = b.dataset.view; store.set("bf26_view", state.view); render();
+  });
+
+  $("#items").addEventListener("click", function (e) {
+    var row = e.target.closest(".item"); if (!row) return;
+    var id = row.dataset.id;
+    if (e.target.closest("[data-rm]")) { delete state.cart[id]; saveCart(); return; }
+    var q = e.target.closest("[data-q]"); if (!q) return;
+    var n = (state.cart[id] || 0) + Number(q.dataset.q);
+    if (n <= 0) delete state.cart[id]; else state.cart[id] = Math.min(n, 99);
+    saveCart();
+  });
+
+  $("#openCart").addEventListener("click", openCart);
+  $("#floatOpen").addEventListener("click", openCart);
+  $("#overlay").addEventListener("click", closeAll);
+  document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closeAll); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+  $("#checkout").addEventListener("click", function () {
+    var lines = cartLines(); if (!lines.length) return;
+    lines.isCart = true;
+    askLead(lines);
+  });
+
+  render();
+  renderCart();
+})();
+</script>
+</body>
+</html>
