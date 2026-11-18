@@ -67,17 +67,6 @@ window.PRODUTOS = [
   "img": "img/006.jpg"
  },
  {
-  "id": 7,
-  "cod": "BF007",
-  "nome": "Bujão de Chão",
-  "qtd": "",
-  "cat": "Decoração",
-  "de": 725.0,
-  "por": 217.5,
-  "off": 70,
-  "img": "img/007.jpg"
- },
- {
   "id": 8,
   "cod": "BF008",
   "nome": "Vaso de Flor",
@@ -1132,28 +1121,6 @@ window.PRODUTOS = [
   "por": 8898.4,
   "off": 30,
   "img": "img/103.jpg"
- },
- {
-  "id": 104,
-  "cod": "BF104",
-  "nome": "Cacatua",
-  "qtd": "",
-  "cat": "Decoração",
-  "de": 407.5,
-  "por": 285.25,
-  "off": 30,
-  "img": "img/104.jpg"
- },
- {
-  "id": 105,
-  "cod": "BF105",
-  "nome": "Gaiola com Vela",
-  "qtd": "",
-  "cat": "Iluminação",
-  "de": 285.0,
-  "por": 199.5,
-  "off": 30,
-  "img": "img/105.jpg"
  },
  {
   "id": 106,
