@@ -1,67 +1,69 @@
 # Site Empório das Cortinas
 
-Next.js 16 + Supabase (banco, login e imagens) + Tailwind 4. Hospedagem recomendada: Vercel.
+Next.js 16 (App Router) + TypeScript + Tailwind 4 + Supabase (banco, imagens e login do painel). Hospedagem: Vercel.
+
+## Decisão de stack
+
+O repositório já tinha um projeto Next.js + Supabase, criado sobre o plano anterior (`docs/plano-novo-site.md`) e ainda sem banco aplicado. Pela regra do plano novo (`docs/plano-execucao.md`), a stack existente foi mantida e adaptada: o modelo de dados foi refeito com as tabelas do plano novo, e os componentes visuais foram reaproveitados. O layout antigo do AI Studio (Vite) foi removido; dele ficaram só as fotos e a marca.
 
 ## 1. Banco de dados (Supabase)
 
-1. Crie um projeto em [supabase.com](https://supabase.com).
-2. Em **SQL Editor → New query**, rode os arquivos da pasta `supabase/` **nesta ordem**, um por vez:
+O schema está em `supabase/migrations/` e os dados iniciais em `supabase/seed.sql`.
 
-| Arquivo | O que faz |
+**Com o Supabase CLI** (recomendado):
+
+```bash
+npx supabase link --project-ref SEU-PROJETO
+npx supabase db push --include-seed   # aplica as migrations e o seed
+```
+
+**Sem o CLI:** no painel do Supabase, em **SQL Editor → New query**, cole e rode cada arquivo de `supabase/migrations/` em ordem (pelo nome) e depois o `supabase/seed.sql`. O seed pode rodar mais de uma vez sem duplicar.
+
+Depois:
+
+1. Em **Authentication → Providers → Email**, desligue *Allow new users to sign up*. O painel é só para convidados.
+2. Convide a equipe em **Authentication → Users → Invite user**.
+3. Dê o acesso rodando `supabase/criar_admin.sql` (troque o e-mail dentro do arquivo). Papéis: `admin` (tudo) e `editor` (só o blog).
+
+### Regras de acesso (RLS)
+
+| Quem | O que pode |
 |---|---|
-| `01_schema.sql` | Cria as tabelas (produtos, categorias, opções, serviços, portfólio, blog, leads, fotos do site, equipe) |
-| `02_seguranca.sql` | Regras de acesso: o público só lê o que está publicado; leads e fornecedor só a equipe vê |
-| `03_storage.sql` | Cria o bucket de imagens `midia` |
-| `04_dados_iniciais.sql` | Categorias, tecidos, pregas, acionamentos, modelos de cortinas e persianas e serviços |
-| `05_criar_admin.sql` | Dá acesso ao painel (leia o passo a passo dentro do arquivo) |
+| Visitante | Lê só o que está `ativo`. Em peças, só `status = 'disponivel'`, e nunca a coluna `fornecedor_interno` (a view `pecas_publicas` já vem sem ela). Grava lead só pela função `registrar_lead`, com limite de 5 envios a cada 10 minutos por IP |
+| Editor | Blog (posts e fotos de post) |
+| Admin | Tudo, inclusive leads |
 
-Todos podem ser rodados de novo sem duplicar nada.
+### Testes e tipos
 
-3. Crie os usuários do painel em **Authentication → Users → Add user** (marque *Auto Confirm User*), troque o e-mail em `05_criar_admin.sql` e rode.
-   - `admin`: acesso total
-   - `editor`: só o blog (ex.: Júlia)
+```bash
+npm test            # aplica as migrations do zero num Postgres em memória (PGlite), roda o seed e testa o RLS
+npm run db:tipos    # gera src/lib/database.types.ts a partir das migrations
+```
 
 ## 2. Variáveis de ambiente
 
-Copie `.env.example` para `.env.local` (no computador) e cadastre as mesmas variáveis na Vercel (**Settings → Environment Variables**):
+Copie `.env.example` para `.env.local` e cadastre as mesmas variáveis na Vercel (**Settings → Environment Variables**):
 
-| Variável | Onde pegar |
+| Variável | Para quê |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Domínio final, ex.: `https://www.emporiodascortinas.com.br` |
-| `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API |
-| `NEXT_PUBLIC_WHATSAPP` | Número que recebe os orçamentos (só dígitos, com 55) |
-| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey). Usada só pelo gerador de matérias do blog |
-| `GEMINI_MODEL` | Opcional. Padrão `gemini-2.5-flash` |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Opcional. Código da meta tag do Google Search Console |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número que recebe os orçamentos (só dígitos, com 55) |
+| `SUPABASE_URL` e `SUPABASE_ANON_KEY` | Supabase → Project Settings → API. São repassadas ao navegador pelo `next.config.ts` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Só no servidor. Não é usada pelo site no ar; fica para scripts de importação |
+| `NEXT_PUBLIC_GA_ID` | Opcional. Google Analytics 4 |
+| `GEMINI_API_KEY` | Opcional. Gera rascunhos de matéria no editor do blog |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Opcional. Meta tag do Google Search Console |
 
 ## 3. Rodar
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # confere se está tudo certo antes de publicar
+npm run build
 ```
 
 Sem o Supabase configurado o site abre normalmente, com os catálogos vazios.
 
-## 4. Painel (`/admin`)
-
-- **Leads**: todo envio do formulário de orçamento é gravado antes de abrir o WhatsApp, mesmo que a pessoa não envie a mensagem. Filtros, status, anotações e exportação CSV.
-- **Cortinas / Persianas / Móveis / Decoração**: cadastro com fotos, legenda, tecido de cada foto, fotos de ambientes, características, medidas, personalização, opções técnicas e SEO. A disponibilidade (*No showroom*, *Sob encomenda*, *Vendido*, *Oculto*) muda direto na lista. *Vendido* tira a peça do site sem apagar.
-- **Fornecedor** fica num campo interno que nunca aparece no site.
-- **Categorias** e **Tecidos e opções** (tecidos, pregas, acionamentos, materiais, acabamentos, cores).
-- **Serviços**, **Portfólio** (com galeria) e **Fotos do site** (banner, loja, ateliê, equipe…).
-- **Blog**: preencha título, assunto e referência (link ou texto) e clique em *Gerar matéria*. A IA escreve o texto com subtítulos, perguntas frequentes, links internos, título e descrição para o Google. Revise, coloque a capa e publique.
-
-Ao salvar qualquer coisa no painel, o site atualiza sozinho em instantes.
-
-## 5. SEO
-
-- Título, descrição, canonical e imagem de compartilhamento por página, produto, serviço, projeto e artigo.
-- Dados estruturados: loja local (`HomeGoodsStore`), `Product`, `Service`, `BlogPosting`, `FAQPage` e `BreadcrumbList`.
-- `/sitemap.xml` gerado do banco e `/robots.txt` (bloqueia `/admin` e `/api`).
-- Google Search Console: verifique o domínio (ou use `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) e envie `https://SEU-DOMINIO/sitemap.xml`.
-
 ## Páginas estáticas mantidas
 
-- `/bio` (links do Instagram) e `/black-friday-2026` continuam em `public/`, fora do Next.
+`/bio` (links do Instagram) e `/black-friday-2026` continuam em `public/`, fora do Next.

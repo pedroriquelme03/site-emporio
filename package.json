@@ -6,7 +6,10 @@
     "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "node --test tests/",
+    "test:db": "node --test tests/db/",
+    "db:tipos": "node scripts/gerar-tipos.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
@@ -23,6 +26,7 @@
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@tailwindcss/postcss": "^4.1.14",
     "@types/node": "^22.20.5",
     "@types/react": "^19.3.0",

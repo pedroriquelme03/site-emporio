@@ -38,9 +38,9 @@ Tabelas com `id`, `created_at`, `updated_at`, `ativo`, `ordem` e `slug` quando a
 
 RLS: leitura pública só de `ativo = true` (e, em `pecas`, `status = 'disponivel'`). Escrita só para a equipe do painel. Em `leads`, insert público e select só no painel.
 
-- [ ] Criar as migrations
-- [ ] Seed com tecidos, acionamentos, categorias e 2 modelos de exemplo por categoria
-- [ ] Gerar os tipos TypeScript
+- [x] Criar as migrations
+- [x] Seed com tecidos, acionamentos, categorias e 2 modelos de exemplo por categoria
+- [x] Gerar os tipos TypeScript
 
 Pronto quando: migrations aplicam do zero, o seed roda e o RLS está testado (anônimo não lê `fornecedor_interno` nem peça vendida).
 
