@@ -8,24 +8,27 @@ import { cn } from "@/lib/utils";
 const ITENS = [
   { nome: "Início", href: "/admin", soAdmin: true },
   { nome: "Leads", href: "/admin/leads", soAdmin: true },
-  { nome: "Cortinas", href: "/admin/produtos?tipo=cortina", soAdmin: true },
-  { nome: "Persianas", href: "/admin/produtos?tipo=persiana", soAdmin: true },
-  { nome: "Móveis", href: "/admin/produtos?tipo=movel", soAdmin: true },
-  { nome: "Decoração", href: "/admin/produtos?tipo=decoracao", soAdmin: true },
-  { nome: "Categorias", href: "/admin/categorias", soAdmin: true },
-  { nome: "Tecidos e opções", href: "/admin/opcoes", soAdmin: true },
+  { nome: "Cortinas", href: "/admin/modelos?categoria=cortinas", soAdmin: true },
+  { nome: "Persianas", href: "/admin/modelos?categoria=persianas", soAdmin: true },
+  { nome: "Móveis", href: "/admin/pecas?vitrine=moveis", soAdmin: true },
+  { nome: "Decoração", href: "/admin/pecas?vitrine=decoracao", soAdmin: true },
+  { nome: "Sob medida", href: "/admin/pecas?vitrine=sob_medida", soAdmin: true },
+  { nome: "Tecidos e acionamentos", href: "/admin/tecidos", soAdmin: true },
   { nome: "Serviços", href: "/admin/servicos", soAdmin: true },
-  { nome: "Portfólio", href: "/admin/portfolio", soAdmin: true },
   { nome: "Blog", href: "/admin/blog", soAdmin: false },
+  { nome: "Textos do site", href: "/admin/textos", soAdmin: true },
   { nome: "Fotos do site", href: "/admin/fotos", soAdmin: true },
 ];
 
 function Itens({ papel }: { papel: "admin" | "editor" }) {
   const pathname = usePathname();
-  const tipo = useSearchParams().get("tipo");
+  const params = useSearchParams();
   const ativo = (href: string) => {
     const [path, query] = href.split("?");
-    if (query) return pathname.startsWith("/admin/produtos") && query === `tipo=${tipo}`;
+    if (query) {
+      const [k, v] = query.split("=");
+      return pathname.startsWith(path) && params.get(k) === v;
+    }
     return path === "/admin" ? pathname === "/admin" : pathname.startsWith(path);
   };
   return (

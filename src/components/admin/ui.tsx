@@ -47,7 +47,9 @@ export function Campo({
   placeholder,
   className,
   maxLength,
+  lista,
 }: {
+  lista?: string;
   rotulo: string;
   nome: string;
   valor?: string | number | null;
@@ -71,6 +73,7 @@ export function Campo({
         required={obrigatorio}
         placeholder={placeholder}
         maxLength={maxLength}
+        list={lista}
         className="campo"
       />
       {dica && <p className="mt-1.5 text-xs text-cinza">{dica}</p>}
@@ -153,23 +156,14 @@ export function Selecao({
 export function CamposSeo({ titulo, descricao, dica }: { titulo?: string | null; descricao?: string | null; dica?: string }) {
   return (
     <div className="grid gap-5">
-      <Campo rotulo="Título no Google (até 60 caracteres)" nome="seo_titulo" valor={titulo} maxLength={70} dica={dica ?? "Deixe em branco para usar o nome automaticamente."} />
-      <AreaTexto rotulo="Descrição no Google (até 160 caracteres)" nome="seo_descricao" valor={descricao} linhas={2} maxLength={180} />
+      <Campo rotulo="Título no Google (até 60 caracteres)" nome="seo_title" valor={titulo} maxLength={70} dica={dica ?? "Deixe em branco para usar o nome automaticamente."} />
+      <AreaTexto rotulo="Descrição no Google (até 160 caracteres)" nome="seo_description" valor={descricao} linhas={2} maxLength={180} />
     </div>
   );
 }
 
-export const DISPONIBILIDADES = [
-  { valor: "showroom", nome: "No showroom (pronta entrega)" },
-  { valor: "encomenda", nome: "Sob encomenda" },
-  { valor: "vendido", nome: "Vendido (some do site)" },
-  { valor: "oculto", nome: "Oculto (rascunho)" },
-];
-
 export const STATUS_LEAD = [
   { valor: "novo", nome: "Novo" },
-  { valor: "em_atendimento", nome: "Em atendimento" },
-  { valor: "orcamento_enviado", nome: "Orçamento enviado" },
+  { valor: "respondido", nome: "Respondido" },
   { valor: "fechado", nome: "Fechado" },
-  { valor: "perdido", nome: "Perdido" },
 ];

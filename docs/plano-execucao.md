@@ -104,13 +104,15 @@ Página `/orcamento` e modal disparado pelos CTAs. Até 5 campos: produto, model
 
 ## Fase 9: Painel administrativo
 
-- [ ] CRUD de modelos com várias fotos, tipo, legenda, tecido e reordenação por arrastar
-- [ ] CRUD de peças com botão "Marcar como vendido"
-- [ ] CRUD de tecidos, acionamentos e serviços
-- [ ] Editor de posts em markdown com preview e upload de capa
-- [ ] Edição de `config_site`
-- [ ] Leads com filtros, status (`novo` / `respondido` / `fechado`) e CSV
-- [ ] Compressão e redimensionamento no upload (WebP)
+- [x] CRUD de modelos com várias fotos, tipo, legenda, tecido e reordenação por arrastar
+- [x] CRUD de peças com botão "Marcar como vendido"
+- [x] CRUD de tecidos, acionamentos e serviços
+- [x] Editor de posts em markdown com preview e upload de capa
+- [x] Edição de `config_site`
+- [x] Leads com filtros, status (`novo` / `respondido` / `fechado`) e CSV
+- [x] Compressão e redimensionamento no upload (WebP)
+
+> Verificado: build, tipos (cliente Supabase tipado com `database.types.ts`) e compressão WebP no navegador. As telas dependem do login do Supabase e só podem ser testadas com o projeto no ar (ver PENDENCIAS.md).
 
 ## Fase 10: Home
 
