@@ -81,10 +81,10 @@ Pronto quando: peça marcada como `vendido` some da listagem, da busca e do site
 
 ## Fase 6: Sobre nós (SEO)
 
-- [ ] `/sobre` com texto institucional para o Google
-- [ ] Bloco "Nossa história" `[[PREENCHER]]`
-- [ ] Foto da loja e "Visite nosso showroom" com endereço, horário e mapa
-- [ ] JSON-LD `HomeGoodsStore`
+- [x] `/sobre` com texto institucional para o Google
+- [x] Bloco "Nossa história" `[[PREENCHER]]`
+- [x] Foto da loja e "Visite nosso showroom" com endereço, horário e mapa
+- [x] JSON-LD `HomeGoodsStore`
 
 ## Fase 7: Formulário de orçamento → WhatsApp
 
