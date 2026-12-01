@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { NAV, NAV_ORCAMENTO, SITE, whatsappLink } from "@/lib/site";
+import { NAV, NAV_ORCAMENTO } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
+import { BotaoOrcamento, BotaoWhatsApp } from "./orcamento/Orcamento";
 
-export function Header() {
+export function Header({ telefone }: { telefone: string }) {
   const pathname = usePathname();
   const [aberto, setAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
@@ -92,9 +93,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href={NAV_ORCAMENTO.href} className="btn-contorno-claro hidden px-5 py-2.5 text-[11px] md:inline-flex">
+          <BotaoOrcamento className="btn-contorno-claro hidden px-5 py-2.5 text-[11px] md:inline-flex">
             {NAV_ORCAMENTO.nome}
-          </Link>
+          </BotaoOrcamento>
           <button
             type="button"
             onClick={() => setAberto((v) => !v)}
@@ -145,17 +146,10 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-auto grid gap-3 pt-10">
-            <Link href="/orcamento" className="btn-branco">
-              Solicitar orçamento
-            </Link>
-            <a
-              href={whatsappLink("Olá! Vim pelo site da Empório das Cortinas.")}
-              target="_blank"
-              rel="noopener"
-              className="btn-contorno-claro"
-            >
-              WhatsApp {SITE.telefoneExibicao}
-            </a>
+            <BotaoOrcamento className="btn-branco" />
+            <BotaoWhatsApp mensagem="Olá! Vim pelo site da Empório." origem="menu-mobile" className="btn-contorno-claro">
+              WhatsApp {telefone}
+            </BotaoWhatsApp>
           </div>
         </nav>
       </div>

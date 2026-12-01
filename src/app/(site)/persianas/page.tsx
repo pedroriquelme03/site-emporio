@@ -1,14 +1,14 @@
-import { ListaSobMedida } from "@/components/paginas/ListaSobMedida";
+import { ListaModelos } from "@/components/paginas/Modelos";
 import { meta } from "@/lib/seo";
 
 export const revalidate = 300;
 
 export const metadata = meta({
-  titulo: "Persianas em Foz do Iguaçu",
-  descricao: "Persianas rolô, double vision, romana, painel, horizontal, vertical e celular sob medida, com acionamento manual ou motorizado. Orçamento e instalação em Foz do Iguaçu.",
+  titulo: "Persianas sob medida em Foz do Iguaçu",
+  descricao: "Persianas sob medida em Foz do Iguaçu: rolô, double vision e outros modelos, com tela solar ou blackout, acionamento manual ou motorizado e instalação com equipe própria.",
   caminho: "/persianas",
 });
 
 export default function Pagina() {
-  return <ListaSobMedida tipo="persiana" />;
+  return <ListaModelos categoria="persianas" />;
 }

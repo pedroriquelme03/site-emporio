@@ -12,6 +12,8 @@ const supabaseHost = (() => {
 })();
 
 const config: NextConfig = {
+  // Postgres em memória do modo demonstração (só em desenvolvimento, sem Supabase)
+  serverExternalPackages: ["@electric-sql/pglite"],
   // Repassa as chaves públicas do Supabase ao navegador (o .env usa SUPABASE_URL / SUPABASE_ANON_KEY).
   env: {
     NEXT_PUBLIC_SUPABASE_URL: SUPABASE_URL,

@@ -48,16 +48,16 @@ Pronto quando: migrations aplicam do zero, o seed roda e o RLS está testado (an
 
 Rotas `/cortinas`, `/cortinas/[slug]`, `/persianas`, `/persianas/[slug]`, com o mesmo componente.
 
-- [ ] Grid de modelos com foto de capa (preferindo a ambientada), nome e descrição curta
-- [ ] Bloco "Entenda os tecidos" (Decorativo, Tela solar, Blackout)
-- [ ] Bloco "Acionamento" (manual ou motorizado)
-- [ ] Galeria grande com filtro "No ambiente" / "Produto", ambientadas primeiro
-- [ ] Lightbox com legenda e "Tecido utilizado: X"
-- [ ] Tecidos disponíveis do modelo, com observação (tipo de prega etc.)
-- [ ] Acionamentos disponíveis
-- [ ] Sem seletor de cores
-- [ ] Acabamentos: texto opcional; vazio não renderiza
-- [ ] CTA "Solicitar orçamento deste modelo" com produto e modelo pré-preenchidos
+- [x] Grid de modelos com foto de capa (preferindo a ambientada), nome e descrição curta
+- [x] Bloco "Entenda os tecidos" (Decorativo, Tela solar, Blackout)
+- [x] Bloco "Acionamento" (manual ou motorizado)
+- [x] Galeria grande com filtro "No ambiente" / "Produto", ambientadas primeiro
+- [x] Lightbox com legenda e "Tecido utilizado: X"
+- [x] Tecidos disponíveis do modelo, com observação (tipo de prega etc.)
+- [x] Acionamentos disponíveis
+- [x] Sem seletor de cores
+- [x] Acabamentos: texto opcional; vazio não renderiza
+- [x] CTA "Solicitar orçamento deste modelo" com produto e modelo pré-preenchidos
 
 ## Fase 4: Móveis, decoração e sob medida
 

@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
-import { NAV, NAV_ORCAMENTO, SITE, whatsappLink } from "@/lib/site";
+import { NAV, NAV_ORCAMENTO, SITE } from "@/lib/site";
+import type { Config } from "@/lib/types";
+import { BotaoOrcamento, BotaoWhatsApp } from "./orcamento/Orcamento";
 
-export function Footer({ horario = SITE.horario }: { horario?: string }) {
+export function Footer({ config }: { config: Config }) {
   const ano = new Date().getFullYear();
   return (
     <footer className="bg-preto text-branco">
@@ -40,37 +42,36 @@ export function Footer({ horario = SITE.horario }: { horario?: string }) {
           <address className="mt-5 space-y-4 text-sm not-italic text-branco/75">
             <a href={SITE.mapsUrl} target="_blank" rel="noopener" className="flex gap-3 hover:text-branco">
               <MapPin className="mt-0.5 size-4 shrink-0 text-dourado" />
-              <span>
-                {SITE.endereco.rua} · {SITE.endereco.bairro}
-                <br />
-                {SITE.endereco.cidade} · {SITE.endereco.uf}
-              </span>
+              <span>{config.endereco}</span>
             </a>
             <p className="flex gap-3">
               <Clock className="mt-0.5 size-4 shrink-0 text-dourado" />
-              <span className="whitespace-pre-line">{horario}</span>
+              <span className="whitespace-pre-line">{config.horario}</span>
             </p>
-            <a href={`tel:${SITE.telefone.replace(/\D/g, "")}`} className="flex gap-3 hover:text-branco">
+            <a href={`tel:+55${config.telefone.replace(/\D/g, "")}`} className="flex gap-3 hover:text-branco">
               <Phone className="mt-0.5 size-4 shrink-0 text-dourado" />
-              {SITE.telefoneExibicao}
+              {config.telefone}
             </a>
-            <a
-              href={whatsappLink("Olá! Vim pelo site da Empório das Cortinas.")}
-              target="_blank"
-              rel="noopener"
+            <BotaoWhatsApp
+              numero={config.whatsapp}
+              mensagem="Olá! Vim pelo site da Empório."
+              origem="rodape"
               className="flex gap-3 hover:text-branco"
             >
               <MessageCircle className="mt-0.5 size-4 shrink-0 text-dourado" />
               WhatsApp
-            </a>
-            <a href={SITE.instagram} target="_blank" rel="noopener" className="flex gap-3 hover:text-branco">
+            </BotaoWhatsApp>
+            <a
+              href={`https://instagram.com/${config.instagram.replace(/^@/, "")}`}
+              target="_blank"
+              rel="noopener"
+              className="flex gap-3 hover:text-branco"
+            >
               <Instagram className="mt-0.5 size-4 shrink-0 text-dourado" />
-              {SITE.instagramUsuario}
+              {config.instagram}
             </a>
           </address>
-          <Link href="/orcamento" className="btn-branco mt-8">
-            Solicitar orçamento
-          </Link>
+          <BotaoOrcamento className="btn-branco mt-8" />
         </div>
 
         <div className="md:col-span-12">

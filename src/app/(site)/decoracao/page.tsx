@@ -1,14 +1,6 @@
-import { ListaCatalogo } from "@/components/paginas/ListaCatalogo";
-import { meta } from "@/lib/seo";
+import { CabecalhoPagina } from "@/components/ui";
 
-export const revalidate = 300;
-
-export const metadata = meta({
-  titulo: "Decoração em Foz do Iguaçu",
-  descricao: "Vasos, esculturas, luminárias, tapetes, almofadas e objetos de decoração no showroom da Empório das Cortinas em Foz do Iguaçu.",
-  caminho: "/decoracao",
-});
-
+// Provisório: refeita numa fase seguinte do plano (docs/plano-execucao.md)
 export default function Pagina() {
-  return <ListaCatalogo tipo="decoracao" />;
+  return <CabecalhoPagina titulo="Em construção" />;
 }

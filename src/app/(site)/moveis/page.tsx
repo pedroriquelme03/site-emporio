@@ -1,14 +1,6 @@
-import { ListaCatalogo } from "@/components/paginas/ListaCatalogo";
-import { meta } from "@/lib/seo";
+import { CabecalhoPagina } from "@/components/ui";
 
-export const revalidate = 300;
-
-export const metadata = meta({
-  titulo: "Móveis em Foz do Iguaçu",
-  descricao: "Sofás, poltronas, mesas, cadeiras e aparadores à pronta entrega no showroom ou sob encomenda, com medidas e acabamentos personalizados em Foz do Iguaçu.",
-  caminho: "/moveis",
-});
-
+// Provisório: refeita numa fase seguinte do plano (docs/plano-execucao.md)
 export default function Pagina() {
-  return <ListaCatalogo tipo="movel" />;
+  return <CabecalhoPagina titulo="Em construção" />;
 }

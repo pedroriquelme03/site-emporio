@@ -1,4 +1,4 @@
-import { DetalheProduto, metaProduto } from "@/components/paginas/DetalheProduto";
+import { metaModelo, PaginaModelo } from "@/components/paginas/Modelos";
 
 export const revalidate = 300;
 
@@ -9,9 +9,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  return metaProduto("persiana", (await params).slug);
+  return metaModelo("persianas", (await params).slug);
 }
 
 export default async function Pagina({ params }: Props) {
-  return <DetalheProduto tipo="persiana" slug={(await params).slug} />;
+  return <PaginaModelo categoria="persianas" slug={(await params).slug} />;
 }

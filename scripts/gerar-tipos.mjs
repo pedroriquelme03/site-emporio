@@ -4,7 +4,7 @@
 // (Com o Supabase CLI e um projeto no ar, `supabase gen types typescript --linked` gera o mesmo arquivo.)
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { criarBanco } from "../tests/db/ambiente.mjs";
+import { criarBanco } from "./db/ambiente.mjs";
 
 const TIPOS = {
   uuid: "string", text: "string", "character varying": "string", "timestamp with time zone": "string",

@@ -26,34 +26,54 @@ export const SITE = {
   anoFundacao: null as number | null,
 };
 
-export type Tipo = "cortina" | "persiana" | "movel" | "decoracao";
+/** Valores do campo "Produto" do formulário de orçamento. */
+export type ProdutoForm = "cortina" | "persiana" | "movel" | "decoracao" | "servico";
 
-export const TIPOS: Record<Tipo, { nome: string; plural: string; rota: string; descricao: string }> = {
-  cortina: {
-    nome: "Cortina",
-    plural: "Cortinas",
+export const PRODUTOS_FORM: { valor: ProdutoForm; nome: string }[] = [
+  { valor: "cortina", nome: "Cortina" },
+  { valor: "persiana", nome: "Persiana" },
+  { valor: "movel", nome: "Móvel" },
+  { valor: "decoracao", nome: "Decoração" },
+  { valor: "servico", nome: "Serviço (lavagem, manutenção, instalação)" },
+];
+
+/** As cinco vitrines do site. */
+export const VITRINES = {
+  cortinas: {
+    nome: "Cortinas",
     rota: "/cortinas",
-    descricao: "Cortinas sob medida confeccionadas no nosso ateliê, com tecidos decorativos, tela solar e blackout.",
+    produto: "cortina",
+    descricao: "Sob medida, confeccionadas no nosso ateliê, com tecidos decorativos, tela solar e blackout.",
   },
-  persiana: {
-    nome: "Persiana",
-    plural: "Persianas",
+  persianas: {
+    nome: "Persianas",
     rota: "/persianas",
-    descricao: "Persianas rolô, double vision, romana, painel, horizontal e mais, com acionamento manual ou motorizado.",
+    produto: "persiana",
+    descricao: "Rolô, double vision e outros modelos, com acionamento manual ou motorizado.",
   },
-  movel: {
-    nome: "Móvel",
-    plural: "Móveis",
+  moveis: {
+    nome: "Móveis",
     rota: "/moveis",
-    descricao: "Móveis à pronta entrega no showroom e modelos sob encomenda, com personalização de medidas e acabamentos.",
+    produto: "movel",
+    descricao: "Peças à pronta entrega no showroom, para ver de perto e levar para casa.",
   },
   decoracao: {
     nome: "Decoração",
-    plural: "Decoração",
     rota: "/decoracao",
-    descricao: "Objetos, vasos, luminárias, tapetes e peças de decoração para finalizar o seu ambiente.",
+    produto: "decoracao",
+    descricao: "Objetos, vasos e luminárias escolhidos para completar o ambiente.",
   },
-};
+  sob_medida: {
+    nome: "Sob medida",
+    rota: "/sob-medida",
+    produto: "movel",
+    descricao: "Fabricamos em tamanho especial e personalizado.",
+  },
+} as const satisfies Record<string, { nome: string; rota: string; produto: ProdutoForm; descricao: string }>;
+
+export type Vitrine = keyof typeof VITRINES;
+
+export const rotaPeca = (slug: string) => `/produto/${slug}`;
 
 export type ItemMenu = { nome: string; href: string; filhos?: { nome: string; href: string }[] };
 

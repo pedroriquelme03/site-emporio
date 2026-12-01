@@ -5,7 +5,9 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 
-const RAIZ = join(import.meta.dirname, "..", "..", "supabase");
+// Caminhos a partir da raiz do projeto (onde rodam o npm test, os scripts e o next dev)
+const RAIZ = join(process.cwd(), "supabase");
+const DEMO = join(process.cwd(), "scripts", "db", "demo.sql");
 
 const PREPARO_SUPABASE = `
   create role anon nologin;
@@ -37,7 +39,7 @@ const PREPARO_SUPABASE = `
   grant all on storage.objects to anon, authenticated;
 `;
 
-export async function criarBanco({ seed = true } = {}) {
+export async function criarBanco({ seed = true, demo = false } = {}) {
   const db = new PGlite();
   await db.exec(PREPARO_SUPABASE);
   const migrations = readdirSync(join(RAIZ, "migrations")).filter((f) => f.endsWith(".sql")).sort();
@@ -53,6 +55,7 @@ export async function criarBanco({ seed = true } = {}) {
     await db.exec(sql);
     await db.exec(sql); // o seed precisa poder rodar de novo sem duplicar
   }
+  if (demo) await db.exec(readFileSync(DEMO, "utf8"));
   return db;
 }
 

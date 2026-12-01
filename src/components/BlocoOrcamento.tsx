@@ -1,24 +1,20 @@
-import { getModelosFormulario } from "@/lib/data";
-import { SITE, whatsappLink } from "@/lib/site";
-import { FormOrcamento, type CategoriaForm } from "./FormOrcamento";
+import type { ProdutoForm } from "@/lib/site";
+import { BotaoWhatsApp, FormOrcamentoEmbutido } from "./orcamento/Orcamento";
 
-/** Seção escura com o formulário de orçamento. Usada no fim das páginas de produto e serviço. */
-export async function BlocoOrcamento({
+/** Seção escura com o formulário de orçamento. Fecha as páginas de produto e serviço. */
+export function BlocoOrcamento({
   id = "orcamento",
   titulo = "Solicite seu orçamento",
   texto = "Conte o que você precisa. Respondemos pelo WhatsApp e, se for o caso, agendamos uma visita técnica.",
-  categoria,
+  produto,
   modelo,
-  origem,
 }: {
   id?: string;
   titulo?: string;
   texto?: string;
-  categoria?: CategoriaForm;
+  produto?: ProdutoForm;
   modelo?: string;
-  origem: string;
 }) {
-  const modelos = await getModelosFormulario();
   return (
     <section id={id} className="scroll-mt-20 bg-preto py-20 text-branco md:py-28">
       <div className="container-site grid gap-12 lg:grid-cols-12">
@@ -31,13 +27,17 @@ export async function BlocoOrcamento({
           <p className="mt-6 max-w-md text-branco/65">{texto}</p>
           <p className="mt-8 text-sm text-branco/50">
             Prefere conversar direto?{" "}
-            <a href={whatsappLink("Olá! Vim pelo site.")} target="_blank" rel="noopener" className="text-branco underline decoration-dourado underline-offset-4">
-              WhatsApp {SITE.telefoneExibicao}
-            </a>
+            <BotaoWhatsApp
+              mensagem={modelo ? `Olá! Vim pelo site e gostaria de saber mais sobre: ${modelo}.` : "Olá! Vim pelo site da Empório."}
+              origem="bloco-orcamento"
+              className="text-branco underline decoration-dourado underline-offset-4"
+            >
+              Fale no WhatsApp
+            </BotaoWhatsApp>
           </p>
         </div>
         <div className="lg:col-span-7">
-          <FormOrcamento modelos={modelos} categoriaInicial={categoria} modeloInicial={modelo} origem={origem} claro />
+          <FormOrcamentoEmbutido inicial={{ produto, modelo }} claro />
         </div>
       </div>
     </section>

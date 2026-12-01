@@ -1,6 +1,6 @@
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { como, criarBanco } from "./ambiente.mjs";
+import { como, criarBanco } from "../../scripts/db/ambiente.mjs";
 
 const ADMIN = "00000000-0000-0000-0000-00000000000a";
 const EDITOR = "00000000-0000-0000-0000-00000000000e";
@@ -145,6 +145,17 @@ describe("visitante (anon)", () => {
       como(db, "anon", (tx) => tx.query(`insert into public.tecidos (nome, slug) values ('x', 'x')`)),
       /row-level security|permission denied/,
     );
+  });
+});
+
+describe("peça indisponível", () => {
+  test("categoria_da_peca_indisponivel devolve a categoria só de peça vendida ou inativa", async () => {
+    const r = await como(db, "anon", (tx) =>
+      tx.query(`select public.categoria_da_peca_indisponivel('sofa-vendido') as v,
+                       public.categoria_da_peca_indisponivel('poltrona-exemplo') as d,
+                       public.categoria_da_peca_indisponivel('nao-existe') as n`),
+    );
+    assert.deepEqual(r.rows[0], { v: "moveis", d: null, n: null });
   });
 });
 

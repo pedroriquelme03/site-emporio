@@ -1,125 +1,60 @@
-import type { Tipo } from "./site";
+import type { Tabela } from "./database.types";
 
-export type Disponibilidade = "showroom" | "encomenda" | "vendido" | "oculto";
+export type SlugCategoria = "cortinas" | "persianas" | "moveis" | "decoracao" | "sob_medida";
 
-export interface Categoria {
+export type Categoria = Tabela<"categorias">;
+export type Tecido = Tabela<"tecidos">;
+export type Acionamento = Tabela<"acionamentos">;
+export type Foto = Tabela<"fotos">;
+export type Servico = Tabela<"servicos">;
+export type Post = Tabela<"posts">;
+export type Lead = Tabela<"leads">;
+export type ConfigLinha = Tabela<"config_site">;
+export type StatusLead = Lead["status"];
+
+/** Tecido ou acionamento de um modelo, com a observação (ex.: tipo de prega). */
+export type TecidoDoModelo = Tecido & { observacao: string | null };
+export type AcionamentoDoModelo = Acionamento & { observacao: string | null };
+
+export type Modelo = Tabela<"modelos"> & {
+  categoria_slug: SlugCategoria;
+  fotos: Foto[];
+  /** Foto de capa: foto_capa, senão a 1ª ambientada, senão a 1ª foto. */
+  capa: { url: string; alt: string } | null;
+  tecidos?: TecidoDoModelo[];
+  acionamentos?: AcionamentoDoModelo[];
+};
+
+/** Peça como o visitante vê (vem da view pecas_publicas: sem fornecedor_interno). */
+export type Peca = {
   id: string;
-  tipo: Tipo;
+  categoria_id: string;
+  categoria_slug: SlugCategoria;
   nome: string;
   slug: string;
   descricao: string | null;
-  ordem: number;
-  ativo: boolean;
-}
-
-export interface Imagem {
-  id: string;
-  url: string;
-  legenda: string | null;
-  tecido?: string | null;
-  ambientada?: boolean;
-  ordem: number;
-}
-
-export type GrupoOpcao = "tecido" | "material" | "acionamento" | "prega" | "acabamento" | "cor";
-
-export interface Opcao {
-  id: string;
-  grupo: GrupoOpcao;
-  subtipo: string | null;
-  nome: string;
-  descricao: string | null;
-  imagem_url: string | null;
-  ordem: number;
-}
-
-export interface Produto {
-  id: string;
-  tipo: Tipo;
-  categoria_id: string | null;
-  nome: string;
-  slug: string;
-  codigo: string | null;
-  resumo: string | null;
-  descricao: string | null;
-  caracteristicas: string[];
-  medidas: string | null;
-  personalizacao: string | null;
-  disponibilidade: Disponibilidade;
+  dimensoes: string | null;
+  tipo: "pronta_entrega" | "sob_medida";
+  grupo: string | null;
   destaque: boolean;
+  seo_title: string | null;
+  seo_description: string | null;
   ordem: number;
-  seo_titulo: string | null;
-  seo_descricao: string | null;
-  atualizado_em: string;
-  categoria?: Pick<Categoria, "id" | "nome" | "slug"> | null;
-  imagens?: Imagem[];
-  opcoes?: Opcao[];
-}
+  created_at: string;
+  updated_at: string;
+  fotos: Foto[];
+  capa: { url: string; alt: string } | null;
+};
 
-export interface Servico {
-  id: string;
-  nome: string;
-  slug: string;
-  resumo: string | null;
-  descricao: string | null;
-  imagem_url: string | null;
-  ordem: number;
-  ativo: boolean;
-  seo_titulo: string | null;
-  seo_descricao: string | null;
-  atualizado_em: string;
-}
-
-export interface Projeto {
-  id: string;
-  titulo: string;
-  slug: string;
-  resumo: string | null;
-  descricao: string | null;
-  local: string | null;
-  data_projeto: string | null;
-  capa_url: string | null;
-  publicado: boolean;
-  ordem: number;
-  seo_titulo: string | null;
-  seo_descricao: string | null;
-  atualizado_em: string;
-  imagens?: Imagem[];
-}
-
-export interface Post {
-  id: string;
-  titulo: string;
-  slug: string;
-  assunto: string | null;
-  referencia: string | null;
-  palavra_chave: string | null;
-  resumo: string | null;
-  conteudo: string | null;
-  capa_url: string | null;
-  capa_alt: string | null;
-  status: "rascunho" | "publicado";
-  seo_titulo: string | null;
-  seo_descricao: string | null;
-  autor: string | null;
-  publicado_em: string | null;
-  criado_em: string;
-  atualizado_em: string;
-}
-
-export type StatusLead = "novo" | "em_atendimento" | "orcamento_enviado" | "fechado" | "perdido";
-
-export interface Lead {
-  id: string;
-  nome: string;
+/** Textos e contatos editáveis no painel (config_site), já com os valores padrão. */
+export type Config = {
+  endereco: string;
+  horario: string;
   whatsapp: string;
-  categoria: string | null;
-  modelo: string | null;
-  necessidade: string | null;
-  pagina: string | null;
-  origem: string | null;
-  utm: Record<string, string> | null;
-  status: StatusLead;
-  observacoes: string | null;
-  criado_em: string;
-}
+  telefone: string;
+  instagram: string;
+  ano_fundacao: string;
+  sobre_resumo: string;
+  historia: string;
+  garantia: string;
+};
