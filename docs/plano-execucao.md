@@ -116,14 +116,14 @@ Página `/orcamento` e modal disparado pelos CTAs. Até 5 campos: produto, model
 
 ## Fase 10: Home
 
-- [ ] Hero com foto ambientada, headline e CTA
-- [ ] Atalhos para as categorias
-- [ ] "Como trabalhamos" resumido
-- [ ] Destaques: modelos e peças
-- [ ] Serviços
-- [ ] Últimos posts
-- [ ] "Visite a loja"
-- [ ] Faixa "tudo o que fazemos"
+- [x] Hero com foto ambientada, headline e CTA
+- [x] Atalhos para as categorias
+- [x] "Como trabalhamos" resumido
+- [x] Destaques: modelos e peças
+- [x] Serviços
+- [x] Últimos posts
+- [x] "Visite a loja"
+- [x] Faixa "tudo o que fazemos"
 
 ## Fase 11: SEO técnico, performance e acessibilidade
 
