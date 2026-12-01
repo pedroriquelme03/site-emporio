@@ -90,11 +90,11 @@ Pronto quando: peça marcada como `vendido` some da listagem, da busca e do site
 
 Página `/orcamento` e modal disparado pelos CTAs. Até 5 campos: produto, modelo ou necessidade, medidas, cidade, nome.
 
-- [ ] Salvar em `leads` (com `origem_pagina`) antes de abrir o WhatsApp
-- [ ] Mensagem formatada em `https://wa.me/<numero>?text=...`
-- [ ] Marcar `enviou_whatsapp = true` (best effort)
-- [ ] Nunca mostrar preço
-- [ ] Validação, honeypot, rate limit, mínimo de fricção
+- [x] Salvar em `leads` (com `origem_pagina`) antes de abrir o WhatsApp
+- [x] Mensagem formatada em `https://wa.me/<numero>?text=...`
+- [x] Marcar `enviou_whatsapp = true` (best effort)
+- [x] Nunca mostrar preço
+- [x] Validação, honeypot, rate limit, mínimo de fricção
 
 ## Fase 8: Blog
 
