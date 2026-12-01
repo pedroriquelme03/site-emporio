@@ -1,0 +1,142 @@
+# Plano de execução: novo site da Empório
+
+Cortinas, persianas, móveis e decoração, Foz do Iguaçu. Substitui o `docs/plano-novo-site.md` (mantido como histórico).
+
+Execução fase por fase. Ao fim de cada fase: build, testes, commit e marcação dos itens aqui. Conteúdo real que não temos fica como `[[PREENCHER: ...]]` e está listado em `PENDENCIAS.md`.
+
+## 0. Contexto e regras do projeto
+
+Objetivo: mostrar tudo o que a loja faz, gerar orçamentos qualificados pelo WhatsApp e ranquear no Google ("loja de cortinas em Foz do Iguaçu").
+
+Regras de negócio (obrigatórias):
+
+- Não exibir preço em nenhum lugar.
+- Sem carrinho, quantidade, checkout, métodos de pagamento ou comparador.
+- Sem logos ou nomes das marcas e fornecedores parceiros.
+- Sem catálogo completo de fornecedor (PDF ou download). A seleção é curada pela loja.
+- Móvel vendido sai do site (`status = 'vendido'` some da listagem pública).
+- Todo CTA leva ao formulário de orçamento ou ao WhatsApp.
+
+Identidade visual: preto e branco, dourado só como destaque. Premium, limpo, fotos grandes, muito respiro. Serifada nos títulos (Cormorant Garamond), sans no texto (Jost).
+
+Stack: já existia um projeto Next.js (App Router) + TypeScript + Tailwind 4 + Supabase, feito sobre o plano anterior e ainda sem banco aplicado. Foi mantido e adaptado (decisão registrada no `README.md`).
+
+## Fase 1: Setup e fundação
+
+- [x] Inspecionar o repositório e decidir a stack
+- [x] Tailwind com design tokens: `--preto`, `--branco`, `--dourado`, cinzas neutros, fontes, espaçamentos
+- [x] Layout base: header com menu, footer (endereço, horário, WhatsApp, Instagram, mapa) e botão flutuante de WhatsApp
+- [x] Menu: Início · Sobre nós · Produtos (Cortinas, Persianas, Móveis, Decoração, Sob medida) · Serviços · Como trabalhamos · Blog · Orçamento
+- [x] Variáveis de ambiente: `NEXT_PUBLIC_WHATSAPP_NUMBER`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+- [x] Criar o `PENDENCIAS.md`
+
+Pronto quando: sobe localmente, o menu navega por todas as rotas e o layout é responsivo em 375, 768 e 1440 px.
+
+## Fase 2: Modelo de dados (Supabase)
+
+Tabelas com `id`, `created_at`, `updated_at`, `ativo`, `ordem` e `slug` quando aplicável: `categorias`, `modelos`, `tecidos`, `modelo_tecidos`, `acionamentos`, `modelo_acionamentos`, `fotos`, `pecas`, `servicos`, `posts`, `leads`, `config_site`. View `pecas_publicas` sem `fornecedor_interno`.
+
+RLS: leitura pública só de `ativo = true` (e, em `pecas`, `status = 'disponivel'`). Escrita só para a equipe do painel. Em `leads`, insert público e select só no painel.
+
+- [ ] Criar as migrations
+- [ ] Seed com tecidos, acionamentos, categorias e 2 modelos de exemplo por categoria
+- [ ] Gerar os tipos TypeScript
+
+Pronto quando: migrations aplicam do zero, o seed roda e o RLS está testado (anônimo não lê `fornecedor_interno` nem peça vendida).
+
+## Fase 3: Cortinas e persianas
+
+Rotas `/cortinas`, `/cortinas/[slug]`, `/persianas`, `/persianas/[slug]`, com o mesmo componente.
+
+- [ ] Grid de modelos com foto de capa (preferindo a ambientada), nome e descrição curta
+- [ ] Bloco "Entenda os tecidos" (Decorativo, Tela solar, Blackout)
+- [ ] Bloco "Acionamento" (manual ou motorizado)
+- [ ] Galeria grande com filtro "No ambiente" / "Produto", ambientadas primeiro
+- [ ] Lightbox com legenda e "Tecido utilizado: X"
+- [ ] Tecidos disponíveis do modelo, com observação (tipo de prega etc.)
+- [ ] Acionamentos disponíveis
+- [ ] Sem seletor de cores
+- [ ] Acabamentos: texto opcional; vazio não renderiza
+- [ ] CTA "Solicitar orçamento deste modelo" com produto e modelo pré-preenchidos
+
+## Fase 4: Móveis, decoração e sob medida
+
+Rotas `/moveis`, `/decoracao`, `/sob-medida`, `/produto/[slug]`.
+
+- [ ] Catálogo de showroom: grid com foto, nome e dimensões
+- [ ] Só `status = 'disponivel'`, com filtro por `grupo`
+- [ ] Sob medida: seleção curada por tipo, sem fornecedor, com "Fabricamos em tamanho especial e personalizado"
+- [ ] Busca simples: pronta entrega e sob medida em duas seções
+- [ ] Página da peça com galeria, descrição, dimensões e CTA com o nome da peça
+- [ ] Sem preço, carrinho, quantidade ou comparador
+
+Pronto quando: peça marcada como `vendido` some da listagem, da busca e do sitemap, e a URL direta redireciona para a categoria.
+
+## Fase 5: Serviços, garantia e "Como trabalhamos"
+
+- [ ] `/servicos`: lavagem, higienização, manutenção de cortinas e persianas, instalação; foto, descrição e CTA de WhatsApp
+- [ ] Garantia com texto editável (`[[PREENCHER: termos da garantia]]`)
+- [ ] `/como-trabalhamos`: timeline (atendimento e visita técnica · produção no ateliê · instalação com equipe própria · pós-venda)
+- [ ] Slots de foto bem marcados (ateliê, instaladores)
+
+## Fase 6: Sobre nós (SEO)
+
+- [ ] `/sobre` com texto institucional para o Google
+- [ ] Bloco "Nossa história" `[[PREENCHER]]`
+- [ ] Foto da loja e "Visite nosso showroom" com endereço, horário e mapa
+- [ ] JSON-LD `HomeGoodsStore`
+
+## Fase 7: Formulário de orçamento → WhatsApp
+
+Página `/orcamento` e modal disparado pelos CTAs. Até 5 campos: produto, modelo ou necessidade, medidas, cidade, nome.
+
+- [ ] Salvar em `leads` (com `origem_pagina`) antes de abrir o WhatsApp
+- [ ] Mensagem formatada em `https://wa.me/<numero>?text=...`
+- [ ] Marcar `enviou_whatsapp = true` (best effort)
+- [ ] Nunca mostrar preço
+- [ ] Validação, honeypot, rate limit, mínimo de fricção
+
+## Fase 8: Blog
+
+- [ ] `/blog` e `/blog/[slug]` com SEO por post
+- [ ] Redirects 301 das URLs do blog atual
+- [ ] 3 posts de exemplo com estrutura, sem inventar fatos
+
+## Fase 9: Painel administrativo
+
+- [ ] CRUD de modelos com várias fotos, tipo, legenda, tecido e reordenação por arrastar
+- [ ] CRUD de peças com botão "Marcar como vendido"
+- [ ] CRUD de tecidos, acionamentos e serviços
+- [ ] Editor de posts em markdown com preview e upload de capa
+- [ ] Edição de `config_site`
+- [ ] Leads com filtros, status (`novo` / `respondido` / `fechado`) e CSV
+- [ ] Compressão e redimensionamento no upload (WebP)
+
+## Fase 10: Home
+
+- [ ] Hero com foto ambientada, headline e CTA
+- [ ] Atalhos para as categorias
+- [ ] "Como trabalhamos" resumido
+- [ ] Destaques: modelos e peças
+- [ ] Serviços
+- [ ] Últimos posts
+- [ ] "Visite a loja"
+- [ ] Faixa "tudo o que fazemos"
+
+## Fase 11: SEO técnico, performance e acessibilidade
+
+- [ ] Metadata por página, OG, `sitemap.xml` dinâmico (sem vendidos) e `robots.txt`
+- [ ] JSON-LD: `LocalBusiness`, `Product` (sem preço), `BlogPosting`, `BreadcrumbList`
+- [ ] `next/image` com lazy loading; meta Lighthouse ≥ 90 no mobile
+- [ ] Alt text obrigatório nas fotos
+- [ ] 404 personalizada com CTA
+- [ ] Analytics com eventos `lead_submit` e `whatsapp_click`
+
+## Fase 12: Verificação final
+
+- [ ] Busca por "R$", "preço", "carrinho", "comparar" e fornecedores no código e no HTML
+- [ ] Fluxo do lead em mobile (Android e iOS)
+- [ ] Peça vendida some de todos os lugares
+- [ ] Responsividade de todas as páginas
+- [ ] `PENDENCIAS.md` consolidado
+- [ ] `docs/painel.md` em linguagem simples para a Júlia

@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/decoracao", 0.8],
     ["/servicos", 0.8],
     ["/produtos", 0.7],
-    ["/sobre-nos", 0.7],
+    ["/sobre", 0.7],
     ["/portfolio", 0.7],
     ["/garantias", 0.5],
     ["/blog", 0.7],

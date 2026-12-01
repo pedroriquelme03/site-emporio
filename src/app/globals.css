@@ -14,6 +14,24 @@
   --color-dourado: #b4955c;
 
   --tracking-marca: 0.32em;
+
+  /* Espaçamento vertical das seções */
+  --spacing-secao: 6rem;
+  --spacing-secao-lg: 9rem;
+}
+
+/* Tokens de marca também como variáveis CSS puras (para estilos inline e SVGs) */
+:root {
+  --preto: #111111;
+  --branco: #ffffff;
+  --dourado: #b4955c;
+  --cinza-900: #2a2a2a;
+  --cinza-600: #6f6f6f;
+  --cinza-400: #a9a9a9;
+  --cinza-200: #e4e2dd;
+  --cinza-50: #f6f5f2;
+  --fonte-titulo: var(--font-cormorant), ui-serif, Georgia, serif;
+  --fonte-texto: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -43,6 +61,10 @@
 
 @utility container-site {
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+}
+
+@utility secao {
+  @apply py-(--spacing-secao) lg:py-(--spacing-secao-lg);
 }
 
 @utility sobretitulo {

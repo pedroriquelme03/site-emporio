@@ -4,7 +4,7 @@ export const SITE = {
   descricao:
     "Cortinas e persianas sob medida, móveis e decoração em Foz do Iguaçu. Ateliê próprio, visita técnica, instalação com equipe própria e pós-venda.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "554535264647",
+  whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? process.env.NEXT_PUBLIC_WHATSAPP ?? "554535264647").replace(/\D/g, ""),
   telefone: "+55 45 3526-4647",
   telefoneExibicao: "(45) 3526-4647",
   instagram: "https://instagram.com/emporiodascortinasemoveis",
@@ -20,6 +20,8 @@ export const SITE = {
     "https://www.google.com/maps/dir/?api=1&destination=Av.%20Jos%C3%A9%20Maria%20de%20Brito%2C%202094%20-%20Jardim%20Princesa%20Diana%2C%20Foz%20do%20Igua%C3%A7u%20-%20PR",
   mapsEmbed:
     "https://www.google.com/maps?q=Av.%20Jos%C3%A9%20Maria%20de%20Brito%2C%202094%2C%20Foz%20do%20Igua%C3%A7u%20-%20PR&output=embed",
+  // Valores padrão. O painel (/admin/textos) sobrescreve via config_site.
+  horario: "[[PREENCHER: horário de atendimento]]",
   // Preencha quando a loja confirmar. Enquanto for null, o site não mostra o ano.
   anoFundacao: null as number | null,
 };
@@ -53,9 +55,11 @@ export const TIPOS: Record<Tipo, { nome: string; plural: string; rota: string; d
   },
 };
 
-export const NAV: { nome: string; href: string; filhos?: { nome: string; href: string }[] }[] = [
-  { nome: "Home", href: "/" },
-  { nome: "Sobre nós", href: "/sobre-nos" },
+export type ItemMenu = { nome: string; href: string; filhos?: { nome: string; href: string }[] };
+
+export const NAV: ItemMenu[] = [
+  { nome: "Início", href: "/" },
+  { nome: "Sobre nós", href: "/sobre" },
   {
     nome: "Produtos",
     href: "/produtos",
@@ -64,14 +68,16 @@ export const NAV: { nome: string; href: string; filhos?: { nome: string; href: s
       { nome: "Persianas", href: "/persianas" },
       { nome: "Móveis", href: "/moveis" },
       { nome: "Decoração", href: "/decoracao" },
+      { nome: "Sob medida", href: "/sob-medida" },
     ],
   },
   { nome: "Serviços", href: "/servicos" },
-  { nome: "Portfólio", href: "/portfolio" },
-  { nome: "Garantias", href: "/garantias" },
+  { nome: "Como trabalhamos", href: "/como-trabalhamos" },
   { nome: "Blog", href: "/blog" },
-  { nome: "Contato", href: "/contato" },
 ];
+
+/** O item "Orçamento" do menu é o botão de destaque no cabeçalho. */
+export const NAV_ORCAMENTO = { nome: "Orçamento", href: "/orcamento" };
 
 export function whatsappLink(mensagem: string, numero = SITE.whatsapp) {
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;

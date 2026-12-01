@@ -13,7 +13,7 @@ export const metadata = meta({
   titulo: "Sobre nós: loja de cortinas e móveis em Foz do Iguaçu",
   descricao:
     "Conheça a Empório das Cortinas e Móveis, loja de cortinas, persianas, móveis e decoração em Foz do Iguaçu, com ateliê próprio, showroom e equipe de instalação.",
-  caminho: "/sobre-nos",
+  caminho: "/sobre",
 });
 
 export default async function SobreNos() {

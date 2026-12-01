@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { NAV, SITE, whatsappLink } from "@/lib/site";
+import { NAV, NAV_ORCAMENTO, SITE, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
@@ -92,8 +92,8 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/orcamento" className="btn-contorno-claro hidden px-5 py-2.5 text-[11px] md:inline-flex">
-            Orçamento
+          <Link href={NAV_ORCAMENTO.href} className="btn-contorno-claro hidden px-5 py-2.5 text-[11px] md:inline-flex">
+            {NAV_ORCAMENTO.nome}
           </Link>
           <button
             type="button"

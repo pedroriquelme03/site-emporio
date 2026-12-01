@@ -1,14 +1,22 @@
 import type { NextConfig } from "next";
 
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL ?? "";
+const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY ?? "";
+
 const supabaseHost = (() => {
   try {
-    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname;
+    return new URL(SUPABASE_URL).hostname;
   } catch {
     return "";
   }
 })();
 
 const config: NextConfig = {
+  // Repassa as chaves públicas do Supabase ao navegador (o .env usa SUPABASE_URL / SUPABASE_ANON_KEY).
+  env: {
+    NEXT_PUBLIC_SUPABASE_URL: SUPABASE_URL,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: SUPABASE_ANON_KEY,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
@@ -18,8 +26,8 @@ const config: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/sobre", destination: "/sobre-nos", permanent: true },
-      { source: "/processo", destination: "/portfolio", permanent: true },
+      { source: "/sobre-nos", destination: "/sobre", permanent: true },
+      { source: "/processo", destination: "/como-trabalhamos", permanent: true },
       { source: "/produtos/cortinas", destination: "/cortinas", permanent: true },
     ];
   },
