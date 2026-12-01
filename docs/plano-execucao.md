@@ -63,12 +63,12 @@ Rotas `/cortinas`, `/cortinas/[slug]`, `/persianas`, `/persianas/[slug]`, com o 
 
 Rotas `/moveis`, `/decoracao`, `/sob-medida`, `/produto/[slug]`.
 
-- [ ] Catálogo de showroom: grid com foto, nome e dimensões
-- [ ] Só `status = 'disponivel'`, com filtro por `grupo`
-- [ ] Sob medida: seleção curada por tipo, sem fornecedor, com "Fabricamos em tamanho especial e personalizado"
-- [ ] Busca simples: pronta entrega e sob medida em duas seções
-- [ ] Página da peça com galeria, descrição, dimensões e CTA com o nome da peça
-- [ ] Sem preço, carrinho, quantidade ou comparador
+- [x] Catálogo de showroom: grid com foto, nome e dimensões
+- [x] Só `status = 'disponivel'`, com filtro por `grupo`
+- [x] Sob medida: seleção curada por tipo, sem fornecedor, com "Fabricamos em tamanho especial e personalizado"
+- [x] Busca simples: pronta entrega e sob medida em duas seções
+- [x] Página da peça com galeria, descrição, dimensões e CTA com o nome da peça
+- [x] Sem preço, carrinho, quantidade ou comparador
 
 Pronto quando: peça marcada como `vendido` some da listagem, da busca e do sitemap, e a URL direta redireciona para a categoria.
 

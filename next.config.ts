@@ -31,6 +31,11 @@ const config: NextConfig = {
       { source: "/sobre-nos", destination: "/sobre", permanent: true },
       { source: "/processo", destination: "/como-trabalhamos", permanent: true },
       { source: "/produtos/cortinas", destination: "/cortinas", permanent: true },
+      // Endereços antigos das peças
+      { source: "/moveis/:slug", destination: "/produto/:slug", permanent: true },
+      { source: "/decoracao/:slug", destination: "/produto/:slug", permanent: true },
+      { source: "/contato", destination: "/sobre#showroom", permanent: true },
+      { source: "/portfolio/:path*", destination: "/como-trabalhamos", permanent: true },
     ];
   },
   async rewrites() {
