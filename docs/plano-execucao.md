@@ -74,10 +74,10 @@ Pronto quando: peça marcada como `vendido` some da listagem, da busca e do site
 
 ## Fase 5: Serviços, garantia e "Como trabalhamos"
 
-- [ ] `/servicos`: lavagem, higienização, manutenção de cortinas e persianas, instalação; foto, descrição e CTA de WhatsApp
-- [ ] Garantia com texto editável (`[[PREENCHER: termos da garantia]]`)
-- [ ] `/como-trabalhamos`: timeline (atendimento e visita técnica · produção no ateliê · instalação com equipe própria · pós-venda)
-- [ ] Slots de foto bem marcados (ateliê, instaladores)
+- [x] `/servicos`: lavagem, higienização, manutenção de cortinas e persianas, instalação; foto, descrição e CTA de WhatsApp
+- [x] Garantia com texto editável (`[[PREENCHER: termos da garantia]]`)
+- [x] `/como-trabalhamos`: timeline (atendimento e visita técnica · produção no ateliê · instalação com equipe própria · pós-venda)
+- [x] Slots de foto bem marcados (ateliê, instaladores)
 
 ## Fase 6: Sobre nós (SEO)
 
