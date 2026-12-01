@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --color-preto: #111111;
+  --color-grafite: #2a2a2a;
+  --color-cinza: #6f6f6f;
+  --color-nevoa: #a9a9a9;
+  --color-linha: #e4e2dd;
+  --color-gelo: #f6f5f2;
+  --color-branco: #ffffff;
+  --color-dourado: #b4955c;
+
+  --tracking-marca: 0.32em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-branco text-preto font-sans antialiased;
+    font-weight: 350;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+  ::selection {
+    background: #111;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-dourado);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+}
+
+@utility sobretitulo {
+  @apply text-[11px] font-medium uppercase tracking-[0.32em] text-cinza;
+}
+
+@utility filete {
+  @apply block h-px w-12 bg-dourado;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.2em] transition-colors duration-300 disabled:opacity-50;
+}
+
+@utility btn-preto {
+  @apply btn bg-preto text-branco hover:bg-grafite;
+}
+
+@utility btn-branco {
+  @apply btn bg-branco text-preto hover:bg-gelo;
+}
+
+@utility btn-contorno {
+  @apply btn border border-preto text-preto hover:bg-preto hover:text-branco;
+}
+
+@utility btn-contorno-claro {
+  @apply btn border border-branco/70 text-branco hover:bg-branco hover:text-preto;
+}
+
+@utility link-sublinhado {
+  @apply relative inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.2em] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-50;
+}
+
+@utility campo {
+  @apply w-full border border-linha bg-branco px-4 py-3 text-[15px] text-preto placeholder:text-nevoa transition-colors focus:border-preto focus:outline-none;
+}
+
+@utility rotulo {
+  @apply mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-cinza;
+}
+
+/* Texto longo (blog, descrições) */
+.prosa {
+  @apply text-[17px] leading-[1.8] text-grafite;
+}
+.prosa > * + * {
+  margin-top: 1.1em;
+}
+.prosa h2 {
+  @apply mt-12 text-3xl text-preto md:text-4xl;
+}
+.prosa h3 {
+  @apply mt-8 text-2xl text-preto;
+}
+.prosa a {
+  @apply text-preto underline decoration-dourado underline-offset-4;
+}
+.prosa ul {
+  @apply list-disc pl-6;
+}
+.prosa ol {
+  @apply list-decimal pl-6;
+}
+.prosa li + li {
+  margin-top: 0.4em;
+}
+.prosa strong {
+  @apply font-medium text-preto;
+}
+.prosa blockquote {
+  @apply border-l-2 border-dourado pl-6 font-serif text-2xl italic text-preto;
+}
+.prosa img {
+  @apply my-10 w-full;
+}
+.prosa table {
+  @apply w-full border-collapse text-[15px];
+}
+.prosa th,
+.prosa td {
+  @apply border border-linha px-3 py-2 text-left;
+}
+
+.sem-barra::-webkit-scrollbar {
+  display: none;
+}
+.sem-barra {
+  scrollbar-width: none;
+}
