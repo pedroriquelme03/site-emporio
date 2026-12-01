@@ -138,9 +138,9 @@ Página `/orcamento` e modal disparado pelos CTAs. Até 5 campos: produto, model
 
 ## Fase 12: Verificação final
 
-- [ ] Busca por "R$", "preço", "carrinho", "comparar" e fornecedores no código e no HTML
-- [ ] Fluxo do lead em mobile (Android e iOS)
-- [ ] Peça vendida some de todos os lugares
-- [ ] Responsividade de todas as páginas
-- [ ] `PENDENCIAS.md` consolidado
-- [ ] `docs/painel.md` em linguagem simples para a Júlia
+- [x] Busca por "R$", "preço", "carrinho", "comparar" e fornecedores no código e no HTML (42 páginas limpas; só a página estática /black-friday-2026 tem preço e carrinho, ver PENDENCIAS)
+- [ ] Fluxo do lead em mobile (Android e iOS): verificado em emulação de celular (375 px); falta testar em aparelhos reais
+- [x] Peça vendida some de todos os lugares (vitrine, busca, destaques, sitemap; link direto redireciona)
+- [x] Responsividade de todas as páginas (20 páginas × 375/768/1440 sem estouro horizontal)
+- [x] `PENDENCIAS.md` consolidado
+- [x] `docs/painel.md` em linguagem simples para a Júlia
