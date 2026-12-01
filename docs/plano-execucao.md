@@ -127,12 +127,14 @@ Página `/orcamento` e modal disparado pelos CTAs. Até 5 campos: produto, model
 
 ## Fase 11: SEO técnico, performance e acessibilidade
 
-- [ ] Metadata por página, OG, `sitemap.xml` dinâmico (sem vendidos) e `robots.txt`
-- [ ] JSON-LD: `LocalBusiness`, `Product` (sem preço), `BlogPosting`, `BreadcrumbList`
-- [ ] `next/image` com lazy loading; meta Lighthouse ≥ 90 no mobile
-- [ ] Alt text obrigatório nas fotos
-- [ ] 404 personalizada com CTA
-- [ ] Analytics com eventos `lead_submit` e `whatsapp_click`
+- [x] Metadata por página, OG, `sitemap.xml` dinâmico (sem vendidos) e `robots.txt`
+- [x] JSON-LD: `LocalBusiness`, `Product` (sem preço), `BlogPosting`, `BreadcrumbList`
+- [x] `next/image` com lazy loading; meta Lighthouse ≥ 90 no mobile
+- [x] Alt text obrigatório nas fotos
+- [x] 404 personalizada com CTA
+- [x] Analytics com eventos `lead_submit` e `whatsapp_click`
+
+> Lighthouse mobile (build de produção com dados de demonstração, 01/12/2026): Início 94/100/96/100, Móveis 91/100/96/100, Orçamento 94/100/96/100, post do blog 95/100/96/100 (desempenho/acessibilidade/boas práticas/SEO). O único aviso de boas práticas é o script do Vercel Analytics, que só existe quando o site roda na Vercel.
 
 ## Fase 12: Verificação final
 

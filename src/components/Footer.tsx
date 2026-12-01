@@ -85,7 +85,7 @@ export function Footer({ config }: { config: Config }) {
         </div>
       </div>
       <div className="border-t border-branco/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-xs text-branco/45 md:flex-row md:justify-between">
+        <div className="container-site flex flex-col gap-2 py-6 text-xs text-branco/55 md:flex-row md:justify-between">
           <p>
             © {ano} {SITE.nomeCompleto} · Foz do Iguaçu · PR
           </p>

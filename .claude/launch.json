@@ -6,6 +6,13 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["next", "dev", "--port", "3100"],
       "port": 3100
+    },
+    {
+      "name": "site-producao-demo",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "start", "--port", "3200"],
+      "env": { "DADOS_DEMO": "1" },
+      "port": 3200
     }
   ]
 }

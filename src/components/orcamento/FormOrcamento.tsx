@@ -138,7 +138,7 @@ export function FormOrcamento({
 
       <div>
         <label htmlFor={`${id}-modelo`} className={rotulo}>
-          {rotuloModelo} <span className="normal-case tracking-normal opacity-60">(opcional)</span>
+          {rotuloModelo} <span className="normal-case tracking-normal opacity-80">(opcional)</span>
         </label>
         <select
           id={`${id}-modelo`}
@@ -164,7 +164,7 @@ export function FormOrcamento({
 
       <div className={cn(!compacto && "md:col-span-2")}>
         <label htmlFor={`${id}-medidas`} className={rotulo}>
-          Medidas aproximadas <span className="normal-case tracking-normal opacity-60">(opcional)</span>
+          Medidas aproximadas <span className="normal-case tracking-normal opacity-80">(opcional)</span>
         </label>
         <input
           id={`${id}-medidas`}

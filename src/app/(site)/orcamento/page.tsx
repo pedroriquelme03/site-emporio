@@ -37,7 +37,7 @@ export default async function Orcamento({ searchParams }: Props) {
               </li>
             ))}
           </ol>
-          <p className="mt-12 text-sm text-branco/45">{config.endereco}</p>
+          <p className="mt-12 text-sm text-branco/55">{config.endereco}</p>
         </div>
         <div className="lg:col-span-7">
           <FormOrcamentoEmbutido inicial={{ produto, modelo, origem: "/orcamento" }} claro />

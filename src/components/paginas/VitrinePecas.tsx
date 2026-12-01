@@ -72,6 +72,7 @@ export function VitrinePecas({ pecas }: { pecas: Peca[] }) {
           />
         </form>
       </div>
+      <h2 className="sr-only">Peças disponíveis</h2>
       <p className="mb-8 mt-5 text-sm text-cinza" aria-live="polite">
         {lista.length} {lista.length === 1 ? "peça" : "peças"}
       </p>
