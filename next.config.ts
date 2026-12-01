@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import blogAntigo from "./redirects-blog.json";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY ?? "";
@@ -31,6 +32,8 @@ const config: NextConfig = {
       { source: "/sobre-nos", destination: "/sobre", permanent: true },
       { source: "/processo", destination: "/como-trabalhamos", permanent: true },
       { source: "/produtos/cortinas", destination: "/cortinas", permanent: true },
+      // Matérias do blog antigo (preencha redirects-blog.json)
+      ...(blogAntigo.redirects as { de: string; para: string }[]).map((r) => ({ source: r.de, destination: r.para || "/blog", permanent: true })),
       // Endereços antigos das peças
       { source: "/moveis/:slug", destination: "/produto/:slug", permanent: true },
       { source: "/decoracao/:slug", destination: "/produto/:slug", permanent: true },

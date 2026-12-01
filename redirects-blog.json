@@ -1,0 +1,4 @@
+{
+  "_como_usar": "Uma linha por matéria do blog antigo. 'de' é o caminho antigo (ex.: /2023/05/como-lavar-cortina). 'para' é o post novo equivalente ou /blog. Vira redirect 301 no próximo deploy.",
+  "redirects": []
+}

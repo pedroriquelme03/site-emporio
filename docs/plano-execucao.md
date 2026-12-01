@@ -98,9 +98,9 @@ Página `/orcamento` e modal disparado pelos CTAs. Até 5 campos: produto, model
 
 ## Fase 8: Blog
 
-- [ ] `/blog` e `/blog/[slug]` com SEO por post
-- [ ] Redirects 301 das URLs do blog atual
-- [ ] 3 posts de exemplo com estrutura, sem inventar fatos
+- [x] `/blog` e `/blog/[slug]` com SEO por post
+- [x] Redirects 301 das URLs do blog atual (mecanismo em `redirects-blog.json`; o site no ar não lista matérias no sitemap, lista pendente com a loja)
+- [x] 3 posts de exemplo com estrutura, sem inventar fatos
 
 ## Fase 9: Painel administrativo
 

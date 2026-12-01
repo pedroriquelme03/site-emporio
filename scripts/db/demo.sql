@@ -53,3 +53,6 @@ from (values
 join public.modelos m on m.slug = v.slug;
 
 update public.modelos set acabamentos = 'Bandô em tecido ou alumínio. [[PREENCHER: acabamentos reais]]' where slug = 'persiana-rolo';
+
+-- Publica os posts de exemplo só na demonstração
+update public.posts set ativo = true, publicado_em = now() - interval '1 day', autor = 'Equipe Empório (demo)';

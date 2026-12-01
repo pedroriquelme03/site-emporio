@@ -134,3 +134,54 @@ insert into public.config_site (chave, rotulo, formato, valor, ajuda, ordem) val
   ('historia', 'Nossa história', 'markdown', '[[PREENCHER: história da loja]]', null, 8),
   ('garantia', 'Termos da garantia', 'markdown', '[[PREENCHER: termos da garantia]]', 'Aparece em Serviços e na página Garantia.', 9)
 on conflict (chave) do nothing;
+
+-- Blog: 3 posts de exemplo como RASCUNHO (ativo = false). Só a estrutura:
+-- a Júlia revisa, completa os [[PREENCHER]] e publica pelo painel.
+insert into public.posts (titulo, slug, resumo, conteudo, seo_title, seo_description, ativo) values
+  ('Blackout x tela solar: qual escolher', 'blackout-x-tela-solar',
+   'Entenda a diferença entre os dois tecidos e qual combina com cada ambiente da casa.',
+   '## O que é o blackout' || chr(10) || chr(10) ||
+   'Tecido que bloqueia a passagem de luz. Costuma ser indicado para quartos e ambientes que precisam de escurecimento.' || chr(10) || chr(10) ||
+   '## O que é a tela solar' || chr(10) || chr(10) ||
+   'Tecido técnico que filtra a luz e o calor sem tirar a visão para o lado de fora. Costuma ser indicado para salas, escritórios e varandas.' || chr(10) || chr(10) ||
+   '## Qual escolher para cada ambiente' || chr(10) || chr(10) ||
+   '- **Quarto:** [[PREENCHER: recomendação da loja]]' || chr(10) ||
+   '- **Sala:** [[PREENCHER: recomendação da loja]]' || chr(10) ||
+   '- **Escritório e home office:** [[PREENCHER: recomendação da loja]]' || chr(10) || chr(10) ||
+   '## Dá para combinar os dois?' || chr(10) || chr(10) ||
+   '[[PREENCHER: soluções que a loja oferece, ex.: duas camadas ou double vision]]' || chr(10) || chr(10) ||
+   '## Perguntas frequentes' || chr(10) || chr(10) ||
+   '### Blackout esquenta o ambiente?' || chr(10) || chr(10) || '[[PREENCHER: resposta da loja]]' || chr(10) || chr(10) ||
+   '### A tela solar dá privacidade à noite?' || chr(10) || chr(10) || '[[PREENCHER: resposta da loja]]',
+   'Blackout ou tela solar: qual escolher para cada ambiente',
+   'Diferença entre cortina blackout e tela solar e qual escolher para quarto, sala e escritório.', false),
+  ('Como lavar e conservar cortinas', 'como-lavar-e-conservar-cortinas',
+   'Cuidados do dia a dia e quando chamar a lavagem profissional.',
+   '## Cuidados do dia a dia' || chr(10) || chr(10) ||
+   '[[PREENCHER: dicas da loja, ex.: aspirar com bocal macio, frequência]]' || chr(10) || chr(10) ||
+   '## Cada tecido pede um cuidado' || chr(10) || chr(10) ||
+   '- **Decorativo:** [[PREENCHER]]' || chr(10) ||
+   '- **Blackout:** [[PREENCHER]]' || chr(10) ||
+   '- **Tela solar:** [[PREENCHER]]' || chr(10) || chr(10) ||
+   '## Quando chamar a lavagem profissional' || chr(10) || chr(10) ||
+   '[[PREENCHER: sinais e frequência recomendada]]' || chr(10) || chr(10) ||
+   'A Empório faz [lavagem e higienização de cortinas](/servicos/lavagem-de-cortinas), com retirada e reinstalação.' || chr(10) || chr(10) ||
+   '## Perguntas frequentes' || chr(10) || chr(10) ||
+   '### Posso lavar cortina na máquina de casa?' || chr(10) || chr(10) || '[[PREENCHER: resposta da loja]]',
+   'Como lavar e conservar cortinas: guia de cuidados',
+   'Cuidados do dia a dia com cortinas de cada tecido e quando vale chamar a lavagem profissional.', false),
+  ('Cortina motorizada vale a pena?', 'cortina-motorizada-vale-a-pena',
+   'O que considerar antes de motorizar cortinas e persianas.',
+   '## Como funciona' || chr(10) || chr(10) ||
+   'Um motor abre e fecha a cortina ou a persiana, acionado por controle, interruptor ou aplicativo, conforme o modelo.' || chr(10) || chr(10) ||
+   '## Quando faz mais diferença' || chr(10) || chr(10) ||
+   '[[PREENCHER: situações em que a loja recomenda, ex.: janelas altas, cortinas grandes]]' || chr(10) || chr(10) ||
+   '## O que considerar antes' || chr(10) || chr(10) ||
+   '- Ponto de energia perto da janela: [[PREENCHER]]' || chr(10) ||
+   '- Modelos compatíveis: veja as [cortinas](/cortinas) e [persianas](/persianas)' || chr(10) ||
+   '- [[PREENCHER: outros pontos]]' || chr(10) || chr(10) ||
+   '## Perguntas frequentes' || chr(10) || chr(10) ||
+   '### Dá para motorizar uma cortina que já tenho?' || chr(10) || chr(10) || '[[PREENCHER: resposta da loja]]',
+   'Cortina motorizada vale a pena? O que considerar',
+   'Como funciona a cortina motorizada, quando faz diferença e o que avaliar antes de motorizar.', false)
+on conflict (slug) do nothing;
