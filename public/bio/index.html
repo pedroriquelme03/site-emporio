@@ -234,43 +234,6 @@
   }
   .btn.main:hover { transform: translateY(-2px); box-shadow: 0 18px 44px -14px rgba(245,241,235,0.7); }
 
-  /* destaque — Black Friday */
-  .btn.bf {
-    position: relative;
-    overflow: hidden;
-    padding: 17px 18px;
-    background: #000;
-    border: 1.5px solid var(--gold);
-    color: var(--text);
-    font-weight: 600;
-    box-shadow: 0 0 0 4px rgba(197,160,89,0.08), 0 16px 40px -16px rgba(197,160,89,0.55);
-  }
-  .btn.bf::after {
-    content: "";
-    position: absolute;
-    top: 0; bottom: 0; left: -60%;
-    width: 40%;
-    background: linear-gradient(100deg, transparent, rgba(226,200,143,0.22), transparent);
-    animation: shine 3.2s ease-in-out infinite;
-    pointer-events: none;
-  }
-  @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
-  .btn.bf .ico { background: var(--grad); color: #1A1408; }
-  .btn.bf .txt { font-size: 16.5px; }
-  .btn.bf .txt small { color: var(--gold); font-weight: 500; }
-  .btn.bf .badge {
-    margin-left: auto;
-    flex: none;
-    padding: 5px 9px;
-    border-radius: 8px;
-    background: #E5484D;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .3px;
-  }
-  .btn.bf:hover { background: #0A0A0A; border-color: #E2C88F; box-shadow: 0 0 0 4px rgba(197,160,89,0.14), 0 20px 46px -16px rgba(197,160,89,0.7); }
-
   /* stagger */
   .btn:nth-child(1){animation-delay:.05s}
   .btn:nth-child(2){animation-delay:.11s}
@@ -291,7 +254,6 @@
   @media (prefers-reduced-motion: reduce) {
     .btn { animation: none; opacity: 1; transform: none; }
     .page::before, .page::after { animation: none; }
-    .btn.bf::after { display: none; }
   }
 </style>
 </head>
@@ -304,14 +266,6 @@
 
     <!-- DESTAQUE: VENDAS -->
     <div class="links" style="margin-top: 24px;">
-      <a class="btn bf" href="https://emporiodascortinasemoveis.com.br/black-friday-2026">
-        <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg>
-        </span>
-        <span class="txt">Black Friday 2026<small>Até 70% off em móveis e decoração</small></span>
-        <span class="badge" aria-hidden="true">-70%</span>
-      </a>
-
       <a class="btn main" href="https://wa.me/554535264647?text=Ol%C3%A1%2C%20vim%20pelo%20Instagram." target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.3-1.8-1-1 .8a3.5 3.5 0 0 1-2.2-2.2l.8-1-1-1.8z" fill="currentColor" stroke="none"/></svg>
@@ -345,6 +299,22 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
         </span>
         <span class="txt">Thalia<small>Foz do Iguaçu e região</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="btn cta" href="https://wa.me/556282209880?text=Ol%C3%A1%2C%20Larissa%21%20Vim%20pelo%20Instagram." target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </span>
+        <span class="txt">Larissa<small>Atendimento pelo WhatsApp</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="btn cta" href="https://wa.me/554588176628?text=Ol%C3%A1%2C%20Luana%21%20Vim%20pelo%20Instagram." target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </span>
+        <span class="txt">Luana<small>Atendimento pelo WhatsApp</small></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
